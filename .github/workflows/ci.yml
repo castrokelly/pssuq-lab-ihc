@@ -33,3 +33,33 @@ jobs:
       - run: npm run db:apply
       - run: npm run db:check
       - run: npm run test:db
+      - name: Empacotar runtime Linux da versão para o Droplet
+        if: startsWith(github.ref, 'refs/tags/droplet-')
+        run: |
+          npm prune --omit=dev --ignore-scripts
+          mkdir -p dist/bin
+          cp "$(command -v node)" dist/bin/node
+          cp "$(dirname "$(command -v node)")/../LICENSE" dist/bin/LICENSE-node
+          cp LICENSE* THIRD_PARTY_NOTICES.md dist/
+          cp -r .next node_modules db scripts src package.json dist/
+          rm -rf dist/.next/cache
+          tar -C dist -czf pssuq-linux-x64.tar.gz .
+          sha256sum pssuq-linux-x64.tar.gz > pssuq-linux-x64.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/droplet-')
+        with:
+          name: droplet
+          path: pssuq-linux-x64.tar.gz*
+  release:
+    if: startsWith(github.ref, 'refs/tags/droplet-')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: droplet
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "PSSUQ Lab · rascunhos" --notes "Build Linux para o Droplet. Acesso de pesquisador e gestão de rascunhos." pssuq-linux-x64.tar.gz*
+        env:
+          GH_TOKEN: ${{ github.token }}
