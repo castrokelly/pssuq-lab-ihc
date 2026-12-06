@@ -6,7 +6,15 @@ Mestrado · 2026/02
 
 **Equipe:** [integrantes e contatos institucionais](../README.md#equipe).
 
-## Verificado nesta entrega
+## Retomada de 06/12/2026
+
+- `npm run check` passou com 11 testes de domínio, verificação de tipos e build de produção (Next.js 16.4.6, Node.js 24.16.0).
+- Em PostgreSQL 17.12 local e temporário, as três migrações foram aplicadas e reaplicadas. Também foi conferida a atualização de uma base com a migração 001 e um estudo encerrado já existente.
+- Os dois testes de integração de `npm run test:db` passaram. Cobrem persistência e leitura dos rascunhos pelo proprietário, restrição de snapshot fora de rascunho, chaves inválidas e expiração e revogação de sessões de pesquisador.
+- Em Chrome com o build de produção, duas contas sintéticas percorreram o login e os estudos. A primeira salvou um rascunho com duas tarefas e o recuperou após recarregar e voltar pela lista. Para a segunda conta, o rascunho ficou ausente da lista e a URL direta exibiu “Rascunho indisponível”. Sair encerrou o acesso ao detalhe.
+- A página inicial exibiu Kelly e Gotardo como equipe da entrega. O formulário de criação foi inspecionado em uma janela de 360 px e coube na largura disponível.
+
+## Base de 12/11/2026
 
 - Requisitos e datas lidos no material da disciplina; páginas 10–11 também renderizadas e conferidas visualmente.
 - Regras PSSUQ v3 cruzadas com publicação do autor e orientação especializada.
@@ -19,10 +27,9 @@ Mestrado · 2026/02
 
 ## Ainda não validado
 
-- Migração e integração PostgreSQL: não executadas nesta preparação da página inicial.
 - Execução do script de criação/publicação: não realizada; o repositório já existente foi publicado pelo fluxo Git normal.
 - Formulário canônico: 16 textos ainda precisam de conferência literal e importação.
-- Gestão de estudos, autenticação, coleta, painel e exportação: escopo futuro do MVP, não implementado.
+- Edição do rascunho, transições de estudo, coleta de respostas, painel e exportação seguem pendentes. Os testes de acesso a rascunhos serão ampliados quando essas operações forem implementadas.
 
 ## Testes de aceite a executar durante o desenvolvimento
 

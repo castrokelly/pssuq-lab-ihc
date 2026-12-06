@@ -16,3 +16,33 @@ h3 { font-size: 1rem; margin-top: 0; min-height: 3em; }
 footer { border-top: 1px solid #ccd4ce; padding-top: 24px; margin-top: 48px; font-size: .9rem; }
 a { color: var(--accent); }
 a:focus-visible { outline: 3px solid #bb5e13; outline-offset: 4px; }
+
+.study-page { max-width: 760px; padding-top: 32px; overflow-wrap: anywhere; }
+.study-page h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); }
+.study-navigation, .study-list-heading, .study-actions,
+.study-navigation nav, .study-navigation form { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+.study-navigation, .study-list-heading { justify-content: space-between; }
+.study-navigation { border-bottom: 1px solid #ccd4ce; padding-bottom: 16px; margin-bottom: 32px; }
+.study-navigation nav a:first-child { font-weight: 700; }
+.study-navigation form { margin: 0; }
+.study-link-button { border: 0; background: none; padding: 4px 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.study-button { display: inline-block; background: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 10px 16px; color: white; font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
+.study-button:hover { background: #183e36; }
+.study-button:disabled { opacity: .7; cursor: wait; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #bb5e13; outline-offset: 3px; }
+.study-list { list-style: none; padding: 0; }
+.study-list li { padding: 16px 0; border-top: 1px solid #ccd4ce; }
+.study-list a, .study-list span, .study-list time { display: block; }
+.study-list a { font-weight: 700; font-size: 1.2rem; }
+.study-list time, .study-hint { color: #49564f; font-size: .94rem; }
+.study-form { display: grid; gap: 18px; max-width: 620px; margin-top: 28px; }
+.study-form label { display: block; font-weight: 650; }
+.study-form input, .study-form textarea { display: block; margin-top: 4px; width: 100%; padding: 9px 12px; border-radius: 5px; border: 1px solid #77847f; background: white; color: var(--ink); font: inherit; }
+.study-form textarea { resize: vertical; }
+.study-hint { margin: 0; }
+.study-error { margin: 0; color: #8b2f20; }
+.study-form [aria-invalid="true"] { border-color: #8b2f20; }
+.study-status { color: var(--accent); font-weight: 650; }
+.study-details dt { font-weight: 700; margin-top: 20px; }
+.study-details dd { margin: 2px 0 0; white-space: pre-line; }
+.study-details ol { margin: 0; padding-left: 1.5em; }

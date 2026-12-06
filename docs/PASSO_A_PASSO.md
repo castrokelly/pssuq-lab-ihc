@@ -10,7 +10,7 @@ Mestrado · 2026/02
 
 Começar por PLANEJAMENTO.md e PROTOCOLO_PSSUQ.md. Confirmar com o professor a aceitação do PSSUQ, a versão 3, o idioma e o que já foi apresentado em 23/10. O roteiro não depende de aprovação para tarefas preparatórias; a coleta depende de texto canônico revisado.
 
-Distribuir as issues do BACKLOG.md. Nas aulas de 13/11, 27/11 e 04/12, apresentar a entrega incremental e registrar feedback.
+Kelly e Gotardo distribuem as issues conforme o [backlog](BACKLOG.md) e reúnem o feedback disponível das aulas de 13/11, 27/11 e 04/12.
 
 ## 2. Preparar o ambiente
 
@@ -42,7 +42,7 @@ npm run db:apply
 npm run db:check
 ```
 
-A migração inicial cria as tabelas, restrições e índices. Repetir db:apply deve reconhecer a migração existente. O script compara hash para impedir mudança silenciosa em migração aplicada.
+As migrações numeradas em `db/migrations` são aplicadas em ordem. Repetir `db:apply` confere o hash de cada migração já aplicada. Use `npm run test:db` para verificar o acesso por conta e a persistência de rascunhos no banco de desenvolvimento.
 
 Não é necessário Docker se houver PostgreSQL acessível: configurar DATABASE_URL em .env e executar os scripts. Nunca commitar .env. As credenciais de exemplo são locais e não servem para hospedagem pública.
 
@@ -73,14 +73,14 @@ Se for necessário autenticar com GitHub CLI, executar `gh auth login` antes do 
 
 O script `scripts/publicar-github.ps1` cria um novo repositório e recusa um já existente; não se aplica à publicação neste remoto. Após o push, conferir que README e docs estão no GitHub. Só então o requisito de código no GitHub está atendido.
 
-Não convidar Andrey Nery Lima Bonat e Gotardo Campara por nomes aproximados: obter os nomes de usuário corretos. Convites não foram enviados.
+Se Gotardo precisar de acesso ao repositório, confirmar com ele o nome de usuário antes de enviar o convite.
 
 ## 5. Congelar o instrumento
 
 1. Conferir os 16 textos do PSSUQ v3 na fonte canônica citada.
 2. Criar catálogo versionado com id/número/texto, idioma, instruções, rótulos e fonte.
 3. Calcular SHA-256 do JSON canônico estável.
-4. Dois integrantes revisam conteúdo e correspondência dos fatores.
+4. Kelly e Gotardo conferem os itens na fonte e revisam a correspondência dos fatores.
 5. Persistir snapshot e registrar protocol_reviewed_at.
 6. Impedir alteração em snapshot usado; novos textos exigem novo snapshot.
 7. Não liberar OPEN sem snapshot revisado, tarefas e versão do sistema.
@@ -89,7 +89,7 @@ Os testes matemáticos podem rodar antes dessa etapa. A redação dos itens não
 
 ## 6. Construir gestão de estudos
 
-Implementar autenticação do pesquisador e verificação de proprietário no servidor. Criar listagem, rascunho, edição e transições OPEN/CLOSED/ARCHIVED. Usar consultas parametrizadas e mensagens de erro claras.
+Para testar a gestão disponível, execute `npm run pesquisador:criar -- "Pesquisador de teste"`, inicie a aplicação e entre em `/estudos` com a chave exibida. Crie um rascunho, recarregue o detalhe e volte à lista. Guarde a chave individual para reabrir a mesma conta. Edição e transições OPEN/CLOSED/ARCHIVED são os próximos incrementos.
 
 Aceite: uma conta não lê, edita, analisa ou exporta estudos de outra. Um estudo aberto não permite alterar idioma, instrumento, tarefas ou sistema avaliado. Alteração de escopo exige novo estudo.
 

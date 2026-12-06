@@ -5,7 +5,6 @@ export const institution = {
 } as const;
 
 export const team = [
-  { name: "Andrey Nery Lima Bonat", email: "andrey.lima@pucpr.edu.br" },
   { name: "Gotardo Campara", email: "gotardo.campara@pucpr.edu.br" },
   { name: "Kelly Christine Alvarenga de Castro", email: "christine.kelly@pucpr.edu.br" },
 ] as const;

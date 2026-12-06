@@ -1,0 +1,42 @@
+name: pssuq-lab
+region: nyc
+domains:
+  - domain: pssuq.org
+    type: PRIMARY
+ingress:
+  rules:
+    - match:
+        path:
+          prefix: /
+      component:
+        name: web
+services:
+  - name: web
+    git:
+      repo_clone_url: https://github.com/castrokelly/pssuq-lab-ihc.git
+      branch: main
+    environment_slug: node-js
+    build_command: npm run build
+    run_command: npm run start:deploy
+    http_port: 8080
+    health_check:
+      http_path: /
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    envs:
+      - key: DATABASE_URL
+        value: ${db.DATABASE_URL}
+        scope: RUN_TIME
+      - key: DATABASE_CA_CERT
+        value: ${db.CA_CERT}
+        scope: RUN_TIME
+      - key: APP_URL
+        value: https://pssuq.org
+        scope: RUN_TIME
+databases:
+  - name: db
+    engine: PG
+    production: true
+    cluster_name: pssuq-db
+    db_name: pssuq
+    db_user: pssuq

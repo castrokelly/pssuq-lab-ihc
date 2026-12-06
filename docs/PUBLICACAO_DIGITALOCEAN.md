@@ -16,19 +16,19 @@ Kelly informou que publicará a plataforma web **PSSUQ Lab na DigitalOcean, util
 |---|---|
 | Provedor de hospedagem escolhido | DigitalOcean |
 | Registrador escolhido | Cloudflare Registrar |
-| DNS previsto | Cloudflare, conforme o serviço de registro escolhido |
+| DNS autoritativo | Cloudflare, confirmado em 06/12/2026 |
 | Domínio pretendido | pssuq.org |
 | URL canônica pretendida | https://pssuq.org |
 | Repositório de código | https://github.com/castrokelly/pssuq-lab-ihc |
 | Aplicação | Next.js e React |
 | Persistência obrigatória | PostgreSQL |
-| Estado da publicação | Planejada; infraestrutura, DNS e aplicação em produção ainda não verificados |
-| Verificação do domínio | Informada como realizada por Kelly em 12/11/2026 |
-| Registro/titularidade do domínio | Registro pela Cloudflare planejado; aquisição ainda não informada |
+| Estado da publicação | Código e configuração de implantação preparados. Confirmação de HTTPS e persistência em produção pendente. |
+| Verificação do domínio | Na consulta inicial de 06/12/2026, servidores de nomes da Cloudflare e nenhum registro A ou AAAA na raiz |
+| Registro do domínio | Cloudflare, Inc., em 12/11/2026, segundo o RDAP de .org |
 | Serviço exato e região na DigitalOcean | A definir; proposta técnica abaixo |
 | Licença | Material autoral CC BY-SA 4.0; código também disponível em MIT, conforme LICENSE.md |
 
-O domínio foi verificado por Kelly, conforme seu relato; o registro será realizado pela Cloudflare. A disponibilidade informada pela usuária não equivale à conclusão do registro ou à avaliação de direitos sobre o nome. A revisão do nome e da apresentação pública consta em [Licenciamento e plataformas](ANALISE_LICENCIAMENTO_E_PLATAFORMAS.md).
+A fonte pública confirma o registro do domínio. O acesso à zona DNS precisa ser verificado na conta da equipe. [RDAP de .org](https://rdap.publicinterestregistry.org/rdap/domain/pssuq.org)
 
 ## 2. Proposta técnica dentro do provedor
 
@@ -49,16 +49,18 @@ A aplicação precisa de execução no servidor para a futura API, autenticaçã
 | Dados | Isolamento por pesquisador, retenção definida, backup e teste de restauração |
 | Observabilidade | Logs sem respostas brutas, tokens ou credenciais; verificação de saúde |
 
-O buildpack aceita seleção de Node pela chave engines. A versão atual do projeto usa intervalo aberto; antes do deploy, fixar a série escolhida e gerar o lockfile. Os scripts atuais de banco leem .env local; a rotina de migração em produção precisará aceitar as variáveis injetadas pelo provedor.
+O manifesto [App Platform](../.do/app.yaml) configura o serviço web com Node 24.x. O comando `npm run start:deploy` aplica as migrações pendentes e inicia o Next.js na porta recebida em `PORT`. A aplicação e as migrações usam as mesmas variáveis de conexão e a CA do PostgreSQL.
+
+O manifesto usa a região `nyc` e referencia um cluster gerenciado `pssuq-db` com banco e usuário `pssuq`. Para aplicá-lo, o cluster, o banco e esse usuário devem existir na conta. Ao reutilizar infraestrutura, ajuste esses valores e a região ao recurso real. Configure na Cloudflare o destino exibido pela DigitalOcean para o app implantado.
 
 Não imprimir DATABASE_URL em logs para verificar a configuração. Conferir conectividade com consulta de saúde sem expor credenciais.
 
-## 3. Sequência de preparação
+## 3. Etapas até a entrega com coleta
 
 1. Concluir e revisar o formulário canônico, gestão de estudos, autorização e coleta.
-2. Gerar e versionar package-lock.json; validar testes, typecheck e build.
+2. Validar testes, tipos e build com o lockfile versionado.
 3. Definir o produto DigitalOcean, região, recursos, backups e orçamento.
-4. Efetuar o registro do domínio pela Cloudflare e confirmar controle da zona DNS; realizar a avaliação do nome descrita na análise.
+4. Confirmar o acesso de administração à zona DNS registrada na Cloudflare.
 5. Preparar o serviço Next.js e PostgreSQL com segredos próprios para produção.
 6. Definir a migração de banco como etapa de implantação, executada uma única vez por versão.
 7. Validar o fluxo completo com dados sintéticos em ambiente de preparação.

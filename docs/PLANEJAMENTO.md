@@ -10,11 +10,10 @@ Mestrado · 2026/02
 
 **Repositório de código e documentação:** [castrokelly/pssuq-lab-ihc](https://github.com/castrokelly/pssuq-lab-ihc).
 
-**Equipe:**
+**Equipe responsável pela apresentação e pela entrega de 11/12/2026**
 
 | Integrante | E-mail institucional |
 |---|---|
-| Andrey Nery Lima Bonat | [andrey.lima@pucpr.edu.br](mailto:andrey.lima@pucpr.edu.br) |
 | Gotardo Campara | [gotardo.campara@pucpr.edu.br](mailto:gotardo.campara@pucpr.edu.br) |
 | Kelly Christine Alvarenga de Castro | [christine.kelly@pucpr.edu.br](mailto:christine.kelly@pucpr.edu.br) |
 
@@ -32,7 +31,7 @@ Fonte: “Apresentação da Disciplina.pdf”, páginas 10 e 11; calendário com
 
 | ID | Exigência | Entrega e evidência de atendimento |
 |---|---|---|
-| D01 | Grupo de três pessoas e instrumento escolhido e justificado | Equipe identificada e justificativa metodológica neste plano |
+| D01 | Grupo de três pessoas e instrumento escolhido e justificado | O instrumento está justificado. Com a saída registrada em 06/12, o grupo tem duas pessoas. A orientação do professor sobre a entrega em dupla segue sem registro. |
 | D02 | Criar e gerenciar estudos | Criar, editar rascunho, abrir, encerrar e arquivar estudo; lista por pesquisador |
 | D03 | Aplicar instrumento e coletar respostas | Link do estudo, registro de sessão, questionário canônico e persistência |
 | D04 | Calcular conforme o protocolo | Motor de cálculo versionado, casos manuais e testes automatizados |
@@ -95,21 +94,23 @@ Respostas brutas são a fonte de verdade. Escores podem ser derivados na consult
 
 ## 7. Responsabilidades sugeridas
 
-A divisão é uma proposta operacional; não pressupõe competências ou acordos prévios dos membros. Os primeiros nomes nas tabelas de responsabilidades e no cronograma correspondem aos integrantes identificados acima; “Trio” designa a equipe completa.
+A distribuição proposta em 06/12 considera as duas pessoas responsáveis pela entrega. A mudança de composição está registrada no [README](../README.md#equipe).
 
 | Frente | Responsável principal | Revisor | Resultado esperado |
 |---|---|---|---|
-| Interface do pesquisador e participante | Andrey | Kelly | Fluxos claros, formulários e acessibilidade |
-| API, autenticação, PostgreSQL e exportação | Gotardo | Andrey | Persistência, isolamento e integridade |
+| Interface do pesquisador e participante | Kelly | Gotardo | Fluxos claros, formulários e acessibilidade |
+| API, autenticação, PostgreSQL e exportação | Gotardo | Kelly | Persistência, isolamento e integridade |
 | Protocolo, análise, evidências e apresentação | Kelly | Gotardo | Fidelidade, estatísticas e documentação |
-| Motor de escores e revisão dos itens | Kelly + Gotardo | Andrey | Cálculos e texto conferidos por duas pessoas |
-| Integração, teste de uso e demonstração | Trio | Trio | Fluxo completo reproduzível |
+| Motor de escores e revisão dos itens | Kelly | Gotardo | Cálculos e texto conferidos por duas pessoas |
+| Integração e teste do percurso completo | Gotardo | Kelly | Fluxo completo reproduzível |
 
 Cada issue deve ter um responsável real, um revisor, critérios de aceite e evidências. Não convidar colaboradores no GitHub sem conhecer seus nomes de usuário; os primeiros nomes não identificam contas com segurança.
 
 ## 8. Cronograma de execução de 23/10 a 11/12/2026
 
-O início previsto da execução é **23 de outubro de 2026**. As etapas abaixo são marcos de planejamento; as anteriores à elaboração deste documento dependem de confirmação pelos registros do grupo.
+### Marcos previstos no plano original
+
+O cronograma elaborado em novembro registrava as atribuições do grupo de então. A conclusão de cada etapa depende das evidências de execução.
 
 | Período | Entrega verificável | Liderança | Marco |
 |---|---|---|---|
@@ -119,10 +120,18 @@ O início previsto da execução é **23 de outubro de 2026**. As etapas abaixo 
 | 16–22/11 | Login/autorização; CRUD de estudos; schema/migração; tokens de sessão | Gotardo + Andrey | 20/11 sem aula segundo o calendário |
 | 23–29/11 | Fluxo de tarefas → questionário → envio; gravação transacional; testes | Andrey + Gotardo | Demonstrar coleta ao professor em 27/11 |
 | 30/11–06/12 | Painel, tabelas, gráficos, CSV/JSON; piloto; correções | Kelly + Trio | Demonstrar análise em 04/12 |
-| 07–10/12 | Revisão final, versão v1.0.0, ensaio, documentação e plano de contingência | Trio | Congelar mudanças de escopo em 07/12 |
-| 11/12 | Apresentar instrumento, arquitetura, ferramenta ao vivo e GitHub | Trio | Entrega final da disciplina |
 
-Estimativa de planejamento: **72–96 horas totais do grupo**, distribuídas entre os membros, com reserva de aproximadamente 20% para integração e correções. Não é carga horária exigida pelo professor. Se houver atraso, cortar comparações extras e refinamentos estéticos, preservando os cinco requisitos funcionais e a fidelidade.
+A estimativa original de **72–96 horas totais** incluía o trabalho desde outubro e uma reserva aproximada de 20% para integração e correções.
+
+### Retomada em 06/12
+
+| Data-alvo | Responsáveis propostos | Resultado a demonstrar |
+|---|---|---|
+| 06–07/12 | Kelly e Gotardo | Conferir os 16 itens na fonte. Em paralelo, criar um estudo em rascunho e recuperá-lo do PostgreSQL após recarregar a página. |
+| 08/12 | Kelly na interface, Gotardo na persistência | Com o instrumento revisado, abrir o estudo, concluir as tarefas e submeter 16 respostas em uma transação. Um reenvio conserva uma única submissão. |
+| 09/12 | Kelly no painel, Gotardo na exportação | Exibir os quatro escores e o número de participantes por escala. Reproduzir os resultados a partir dos itens exportados em CSV e JSON. |
+| 10/12 | Kelly e Gotardo | Ensaiar o fluxo local com dados sintéticos, conferir acesso por pesquisador, teclado e apresentação. |
+| 11/12 | Kelly e Gotardo | Apresentar o instrumento, demonstrar a ferramenta e entregar o código e as evidências da disciplina. |
 
 ## 9. Critérios de pronto
 

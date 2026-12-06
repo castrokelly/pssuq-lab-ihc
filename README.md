@@ -12,9 +12,10 @@ Ferramenta acadêmica planejada para gerenciar estudos e coletar, analisar e exp
 
 | Integrante | E-mail institucional |
 |---|---|
-| Andrey Nery Lima Bonat | [andrey.lima@pucpr.edu.br](mailto:andrey.lima@pucpr.edu.br) |
 | Gotardo Campara | [gotardo.campara@pucpr.edu.br](mailto:gotardo.campara@pucpr.edu.br) |
 | Kelly Christine Alvarenga de Castro | [christine.kelly@pucpr.edu.br](mailto:christine.kelly@pucpr.edu.br) |
+
+**Registro de 06/12/2026.** Andrey Nery Lima Bonat deixou o grupo. Kelly e Gotardo assumem os próximos passos, a apresentação e a entrega final de 11/12/2026.
 
 ## Comece por aqui
 
@@ -29,15 +30,15 @@ Ferramenta acadêmica planejada para gerenciar estudos e coletar, analisar e exp
 
 ## Estado desta entrega
 
-Este é o **planejamento acompanhado de uma base inicial**, não a ferramenta completa. Inclui página inicial em Next.js/React, motor de cálculo em TypeScript, testes executáveis sem dependências externas, esquema PostgreSQL, scripts de banco, CI e roteiro de publicação no GitHub.
+Em **06/12/2026**, a área do pesquisador passou a permitir acesso por chave individual, criação de estudos em rascunho e consulta aos próprios rascunhos salvos no PostgreSQL. Cada estudo guarda objetivo, sistema, versão, tarefas e orientações ao participante. A página inicial mantém um exemplo sintético dos quatro escores.
 
-Ainda devem ser implementados: autenticação, gestão de estudos, formulário com a redação canônica dos 16 itens, coleta persistente, painéis e exportações. Não há coleta de participantes habilitada. O formulário do instrumento não foi substituído por uma tradução improvisada.
+A próxima etapa é revisar a redação canônica dos 16 itens, permitir a edição do rascunho e abrir o estudo com o instrumento revisado. O formulário do participante, a submissão de respostas, o painel e as exportações seguem no backlog.
 
 O repositório do projeto é [castrokelly/pssuq-lab-ihc](https://github.com/castrokelly/pssuq-lab-ihc). O início previsto da execução do planejamento é **23/10/2026**, com entrega final em **11/12/2026**. Os comandos para conferir o remoto e enviar atualizações estão no [passo a passo](docs/PASSO_A_PASSO.md#4-publicar-o-repositório-no-github).
 
 ## Publicação planejada
 
-**Decisão registrada em 12/11/2026:** Kelly publicará a plataforma na **DigitalOcean**, utilizando o domínio pretendido **pssuq.org** e a URL canônica pretendida **https://pssuq.org**. O serviço exato, a região e o plano de recursos ainda serão definidos. Kelly informou que já verificou o domínio e fará o registro pela **Cloudflare**. O registro, o DNS e a publicação efetiva ainda serão executados. Veja o [registro de publicação](docs/PUBLICACAO_DIGITALOCEAN.md).
+O domínio **pssuq.org** foi registrado na Cloudflare em 12/11/2026. A versão preparada para a DigitalOcean inclui acesso por pesquisador e gestão de rascunhos. Em 06/12, a consulta pública inicial encontrou os servidores DNS da Cloudflare e nenhum endereço A ou AAAA no domínio principal. O endereço de produção será confirmado após a implantação e o teste de HTTPS. [Registro de publicação](docs/PUBLICACAO_DIGITALOCEAN.md)
 
 ## Tecnologias
 
@@ -69,7 +70,16 @@ npm run db:apply
 npm run db:check
 ```
 
-As credenciais de exemplo servem apenas para desenvolvimento local. Configure segredos próprios em qualquer hospedagem. Veja o [passo a passo](docs/PASSO_A_PASSO.md).
+Com as migrações aplicadas, crie uma conta local de demonstração e inicie a aplicação. Cada execução de `pesquisador:criar` cria uma conta distinta e exibe sua chave individual uma vez.
+
+```powershell
+npm run pesquisador:criar -- "Pesquisador de demonstração"
+npm run dev
+```
+
+Na página inicial, escolha **Acessar meus estudos**, entre com a chave e selecione **Novo estudo**. Salve o rascunho e volte a **Meus estudos** para consultá-lo. Guarde a chave para os próximos acessos à mesma conta. A sessão dura oito horas e pode ser encerrada com **Sair**.
+
+O comando `npm run check` verifica domínio, tipos e build. Com o banco de desenvolvimento preparado, `npm run test:db` executa os testes de integração. Use credenciais próprias na hospedagem. [Passo a passo](docs/PASSO_A_PASSO.md)
 
 ## Regra central
 
@@ -79,4 +89,4 @@ O instrumento usa 16 itens ordenados, escala original de 1 a 7, com **1 = concor
 
 Material autoral deste projeto sob **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**. O código autoral também está disponível, alternativamente, sob [MIT](LICENSE-CODE-MIT), para facilitar reutilização como software. Instrumento PSSUQ, artigos, marcas e dependências permanecem sob seus próprios direitos; não são relicenciados pelo grupo. Consulte [LICENSE.md](LICENSE.md) e [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Texto de atribuição: “PSSUQ Lab — Andrey Nery Lima Bonat, Gotardo Campara e Kelly Christine Alvarenga de Castro, 2026. CC BY-SA 4.0. Informar alterações e preservar a atribuição.”
+Os avisos de licença e o campo `contributors` do pacote registram os créditos da base original. Para atribuir esse material, use “PSSUQ Lab — Andrey Nery Lima Bonat, Gotardo Campara e Kelly Christine Alvarenga de Castro, 2026. CC BY-SA 4.0. Informar alterações e preservar a atribuição.”

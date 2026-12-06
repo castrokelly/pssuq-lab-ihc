@@ -9,16 +9,19 @@
     { "name": "Gotardo Campara", "email": "gotardo.campara@pucpr.edu.br" },
     { "name": "Kelly Christine Alvarenga de Castro", "email": "christine.kelly@pucpr.edu.br" }
   ],
-  "engines": { "node": ">=24" },
+  "engines": { "node": "24.x" },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "start:deploy": "node scripts/db.mjs apply && next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/pssuq.test.ts",
+    "test": "node --test tests/pssuq.test.ts tests/study.test.ts",
+    "test:db": "node --env-file-if-exists=.env --test tests/study.postgres.test.ts tests/researcher.postgres.test.ts",
     "check": "npm test && npm run typecheck && npm run build",
-    "db:apply": "node --env-file=.env scripts/db.mjs apply",
-    "db:check": "node --env-file=.env scripts/db.mjs check"
+    "db:apply": "node --env-file-if-exists=.env scripts/db.mjs apply",
+    "db:check": "node --env-file-if-exists=.env scripts/db.mjs check",
+    "pesquisador:criar": "node --env-file-if-exists=.env scripts/create-researcher.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",

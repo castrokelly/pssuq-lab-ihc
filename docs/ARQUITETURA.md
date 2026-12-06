@@ -28,7 +28,13 @@ Sessão: CREATED → TASKS_FINISHED → SUBMITTED. TASKS_FINISHED registra térm
 
 Snapshot do instrumento: id, versão, idioma, 16 textos, instruções, rótulos dos extremos, fonte, hash e revisão. A base não inclui textos completos; não inserir snapshot fictício como canônico. O campo protocol_reviewed_at fica nulo até a revisão. Abrir estudo deve exigir esse campo e o catálogo íntegro.
 
-## Endpoints a implementar no MVP
+## Área do pesquisador disponível em 06/12
+
+A equipe provisiona cada conta com `npm run pesquisador:criar`. O PostgreSQL armazena o hash da chave individual. Após o login, a aplicação cria uma sessão de oito horas e envia ao navegador um token de sessão em cookie HTTP-only. O encerramento da sessão revoga o token no banco.
+
+As páginas `/estudos`, `/estudos/novo` e `/estudos/[id]` consultam a identidade da sessão no servidor. A criação usa uma Server Action. A listagem e a leitura de detalhes filtram por proprietário e estado `DRAFT`. A migração 002 permite preparar o rascunho antes de associar um instrumento revisado. A restrição de banco exige um snapshot nos demais estados.
+
+## Endpoints propostos para o MVP
 
 | Rota proposta | Autorização | Contrato resumido |
 |---|---|---|
@@ -41,7 +47,7 @@ Snapshot do instrumento: id, versão, idioma, 16 textos, instruções, rótulos 
 | GET /api/studies/[id]/export?format=csv | Proprietário | Respostas + metadados + escores |
 | GET /api/studies/[id]/export?format=json | Proprietário | Estrutura reprodutível com estados explícitos |
 
-Não há endpoints de coleta implementados nesta base. Login/autorização devem preceder a exposição da área de gestão. Uma URL com UUID não substitui autorização.
+A API de coleta e as transições de abertura e encerramento continuam pendentes.
 
 ## Transação de submissão
 
