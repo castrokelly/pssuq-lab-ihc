@@ -32,6 +32,14 @@ A fonte pública confirma o registro do domínio. O acesso à zona DNS precisa s
 
 ## 2. Proposta técnica dentro do provedor
 
+### Publicação da versão de rascunhos no Droplet existente
+
+Em 06/12, Kelly definiu que a publicação deve reutilizar os recursos atuais. Qualquer gasto adicional com banco depende de autorização específica. O destino é o Droplet Ubuntu 24.04 em NYC3 com Nginx do ServerPilot. O pacote Linux com Node 24 e a aplicação compilada é produzido no GitHub para evitar consumo de memória de build no servidor.
+
+O [instalador do Droplet](../scripts/publicar-droplet.sh) verifica o pacote pelo SHA-256, usa um usuário de serviço e um banco PostgreSQL local exclusivos, aplica as migrações e configura o domínio no proxy. O backend escuta somente em loopback. O certificado é emitido quando a validação HTTP já alcança o Droplet. Reexecutar o mesmo instalador após a propagação conclui o HTTPS. O login de pesquisador usa as contas provisionadas pela equipe no banco de produção.
+
+### Alternativa com App Platform
+
 Usar **DigitalOcean App Platform para o serviço Node.js/Next.js** e **PostgreSQL gerenciado** como opção inicial a validar pelo grupo. A documentação oficial confirma suporte a aplicações Next.js, domínio próprio e conexão a PostgreSQL. App Platform e banco gerenciado são uma proposta de implementação; o pedido do usuário fixou o provedor e domínio, não o produto, região ou plano de cobrança.
 
 A aplicação precisa de execução no servidor para a futura API, autenticação e persistência. A publicação como site puramente estático não cobre esses requisitos.

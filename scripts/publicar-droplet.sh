@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+# Instala a versão de rascunhos no Droplet Ubuntu 24.04 já administrado por ServerPilot.
+set -euo pipefail
+export LC_ALL=C
+[[ $(id -u) == 0 && $(uname -m) == x86_64 ]] || { echo "Execute no console administrativo do Droplet x86_64."; exit 1; }
+. /etc/os-release
+[[ $ID == ubuntu && $VERSION_ID == 24.04 ]]
+systemctl is-active --quiet nginx-sp
+root=/opt/pssuq-lab
+release=droplet-20261206.1
+dest="$root/$release"
+vhost=/etc/nginx-sp/http.d/pssuq-lab.conf
+domain=pssuq.org
+nginx_bin=$(command -v nginx-sp || true)
+if [[ -z $nginx_bin ]]; then
+  nginx_pid=$(systemctl show --value -p MainPID nginx-sp)
+  nginx_bin=$(readlink -f "/proc/$nginx_pid/exe")
+fi
+[[ -x $nginx_bin && -d /etc/nginx-sp/http.d ]]
+if [[ -e $vhost ]] && ! grep -Fqx '# Managed by PSSUQ Lab' "$vhost"; then echo "Configuração existente do domínio. Revisar antes de continuar."; exit 1; fi
+if [[ ! -e $vhost ]] && "$nginx_bin" -T 2>/dev/null | grep -E '^[[:space:]]*server_name[[:space:]].*pssuq\.org([;[:space:]]|$)' >/dev/null; then echo "O domínio já tem virtual host. Revisar antes de continuar."; exit 1; fi
+if [[ ! -e /etc/systemd/system/pssuq-lab.service ]] && ss -H -lnt 'sport = :3157' | grep . >/dev/null; then echo 'Porta 3157 ocupada.'; exit 1; fi
+if [[ -e /etc/systemd/system/pssuq-lab.service ]] && ! grep -Fqx '# Managed by PSSUQ Lab' /etc/systemd/system/pssuq-lab.service; then echo 'Unidade preexistente. Revisar antes de continuar.'; exit 1; fi
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+if [[ ! -e "$dest/.ready" ]]; then
+  url="https://github.com/castrokelly/pssuq-lab-ihc/releases/download/$release"
+  curl -fsSL --retry 3 "$url/pssuq-linux-x64.tar.gz" -o "$work/pssuq-linux-x64.tar.gz"
+  curl -fsSL --retry 3 "$url/pssuq-linux-x64.tar.gz.sha256" -o "$work/pssuq-linux-x64.tar.gz.sha256"
+  (cd "$work" && sha256sum --check pssuq-linux-x64.tar.gz.sha256)
+fi
+if ! command -v psql >/dev/null || ! command -v certbot >/dev/null || ! pg_lsclusters --no-header 2>/dev/null | grep ' online ' >/dev/null; then
+  export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l
+  apt-get -qq update
+  apt-get -y --no-install-recommends --no-remove install postgresql certbot
+fi
+systemctl start postgresql
+if ! id pssuqlab >/dev/null 2>&1; then useradd --system --user-group --home-dir /var/lib/pssuqlab --shell /usr/sbin/nologin pssuqlab; fi
+install -d -m 0755 "$root" "$dest" /var/www/pssuq-acme
+if [[ ! -e "$dest/.ready" ]]; then
+  tar --no-same-owner -xzf "$work/pssuq-linux-x64.tar.gz" -C "$dest"
+  "$dest/bin/node" --version
+  install -d -m 0750 -o pssuqlab -g pssuqlab "$dest/.next/cache"
+  touch "$dest/.ready"
+fi
+if [[ $(runuser -u postgres -- psql -XAtqc "SELECT count(*) FROM pg_roles WHERE rolname='pssuqlab'") == 0 ]]; then runuser -u postgres -- createuser pssuqlab; fi
+if [[ $(runuser -u postgres -- psql -XAtqc "SELECT count(*) FROM pg_database WHERE datname='pssuqlab'") == 0 ]]; then runuser -u postgres -- createdb --owner=pssuqlab pssuqlab; fi
+runuser -u pssuqlab -- psql -XAtqc 'SELECT current_user' -d pssuqlab
+cat > /etc/systemd/system/pssuq-lab.service <<UNIT
+# Managed by PSSUQ Lab
+[Unit]
+Description=PSSUQ Lab
+After=postgresql.service network.target
+[Service]
+User=pssuqlab
+Group=pssuqlab
+WorkingDirectory=$dest
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+Environment="DATABASE_URL=postgresql:///pssuqlab?host=/var/run/postgresql&user=pssuqlab"
+ExecStartPre=$dest/bin/node scripts/db.mjs apply
+ExecStart=$dest/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3157
+MemoryMax=384M
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable pssuq-lab
+systemctl restart pssuq-lab
+for i in {1..20}; do if curl -fsS http://127.0.0.1:3157/ -o /dev/null; then break; fi; sleep 2; done
+curl -fsS http://127.0.0.1:3157/ | grep -F 'PSSUQ Lab' >/dev/null
+proxy='location / { proxy_pass http://127.0.0.1:3157; proxy_http_version 1.1; proxy_set_header Host $host; proxy_set_header X-Forwarded-Host $host; proxy_set_header X-Forwarded-Proto $scheme; proxy_set_header X-Forwarded-For $remote_addr; }'
+write_vhost() {
+  echo '# Managed by PSSUQ Lab'
+  echo 'server { listen 80; server_name pssuq.org; location ^~ /.well-known/acme-challenge/ { root /var/www/pssuq-acme; }'
+  if [[ -s /etc/letsencrypt/live/pssuq.org/fullchain.pem && -s /etc/letsencrypt/live/pssuq.org/privkey.pem ]]; then
+    echo 'location / { return 301 https://pssuq.org$request_uri; } }'
+    echo 'server { listen 443 ssl; server_name pssuq.org; ssl_certificate /etc/letsencrypt/live/pssuq.org/fullchain.pem; ssl_certificate_key /etc/letsencrypt/live/pssuq.org/privkey.pem;'
+    echo "$proxy }"
+  else
+    echo 'location / { return 503; } }'
+  fi
+}
+reload_vhost() {
+  if [[ -e $vhost ]]; then cp "$vhost" "$work/previous"; fi
+  write_vhost > "$work/site"
+  install -m 0644 "$work/site" "$vhost"
+  if ! "$nginx_bin" -t; then
+    if [[ -e $work/previous ]]; then cp "$work/previous" "$vhost"; else unlink "$vhost"; fi
+    exit 1
+  fi
+  "$nginx_bin" -s reload
+}
+reload_vhost
+probe="pssuq-$(date +%s)-$$"
+install -d /var/www/pssuq-acme/.well-known/acme-challenge
+echo "$probe" > "/var/www/pssuq-acme/.well-known/acme-challenge/$probe"
+result=$(curl -fsS --max-time 10 "http://$domain/.well-known/acme-challenge/$probe" || true)
+unlink "/var/www/pssuq-acme/.well-known/acme-challenge/$probe"
+if [[ "$result" != "$probe" ]]; then
+  echo "App e PostgreSQL locais prontos. Aguardando DNS do domínio para este Droplet. Execute novamente após a propagação."
+  exit 2
+fi
+certbot certonly --webroot -w /var/www/pssuq-acme -d "$domain" --non-interactive --agree-tos --register-unsafely-without-email --keep-until-expiring
+reload_vhost
+install -d /etc/letsencrypt/renewal-hooks/deploy
+printf '#!/bin/sh\n[ "$RENEWED_LINEAGE" != /etc/letsencrypt/live/pssuq.org ] || "%s" -s reload\n' "$nginx_bin" > /etc/letsencrypt/renewal-hooks/deploy/pssuq-lab
+chmod 0755 /etc/letsencrypt/renewal-hooks/deploy/pssuq-lab
+curl --retry 4 --retry-all-errors -fsS "https://$domain/" | grep -F 'PSSUQ Lab' >/dev/null
+echo "PSSUQ Lab publicado por HTTPS."
