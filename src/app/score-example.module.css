@@ -1,0 +1,118 @@
+.example {
+  --score-ink: #173f36;
+  --score-muted: #50635a;
+  --score-rule: #d3d9cb;
+  color: var(--score-ink);
+  background: #faf9f2;
+  border: 1px solid var(--score-rule);
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 28px);
+  container-type: inline-size;
+}
+
+.picker {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picker legend {
+  padding: 0;
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.options button {
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid #929f91;
+  border-radius: 5px;
+  color: var(--score-ink);
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.options button:hover { background: #e8ece0; }
+.options button[aria-pressed="true"] {
+  border-color: var(--score-ink);
+  background: var(--score-ink);
+  color: #fff;
+}
+
+.options button:focus-visible {
+  outline: 3px solid #996219;
+  outline-offset: 2px;
+}
+
+.example .description {
+  color: var(--score-ink);
+  margin: 16px 0;
+}
+
+.results {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.results th, .results td { padding: 10px 8px; }
+.results tr > :first-child { padding-left: 0; text-align: left; }
+.results tr > :last-child { padding-right: 0; }
+.results th { font-weight: 600; }
+.results tr { border-bottom: 1px solid var(--score-rule); }
+.results thead { color: var(--score-muted); font-size: 0.85rem; }
+.results td:nth-child(2) { font-weight: 700; }
+.results small { display: block; margin-top: 2px; color: var(--score-muted); font-weight: 400; }
+
+.example .note {
+  margin: 8px 0 18px;
+  color: var(--score-muted);
+  font-size: 0.85rem;
+}
+
+.calculation {
+  padding: 14px 16px;
+  background: #e9eee2;
+  border-left: 3px solid #6c865c;
+}
+
+.calculation strong, .equation { display: block; }
+.calculation strong { font-size: 0.88rem; }
+.equation {
+  margin: 3px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  line-height: 1.3;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.example .calculation p { margin: 4px 0 0; font-size: 0.92rem; }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container (max-width: 340px) {
+  .results { font-size: 0.86rem; }
+  .results th, .results td { padding-inline: 4px; }
+  .options button { flex-grow: 1; }
+  .calculation { padding-inline: 10px; }
+}

@@ -7,7 +7,7 @@ export LC_ALL=C
 [[ $ID == ubuntu && $VERSION_ID == 24.04 ]]
 systemctl is-active --quiet nginx-sp
 root=/opt/pssuq-lab
-release=droplet-20261206.1
+release=droplet-20261206.2
 dest="$root/$release"
 vhost=/etc/nginx-sp/http.d/pssuq-lab.conf
 domain=pssuq.org
