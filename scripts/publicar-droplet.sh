@@ -76,11 +76,12 @@ curl -fsS http://127.0.0.1:3157/ | grep -F 'PSSUQ Lab' >/dev/null
 proxy='location / { proxy_pass http://127.0.0.1:3157; proxy_http_version 1.1; proxy_set_header Host $host; proxy_set_header X-Forwarded-Host $host; proxy_set_header X-Forwarded-Proto $scheme; proxy_set_header X-Forwarded-For $remote_addr; }'
 write_vhost() {
   echo '# Managed by PSSUQ Lab'
-  echo 'server { listen 80; server_name pssuq.org; location ^~ /.well-known/acme-challenge/ { root /var/www/pssuq-acme; }'
+  echo 'server { listen 80; server_name pssuq.org www.pssuq.org; location ^~ /.well-known/acme-challenge/ { root /var/www/pssuq-acme; }'
   if [[ -s /etc/letsencrypt/live/pssuq.org/fullchain.pem && -s /etc/letsencrypt/live/pssuq.org/privkey.pem ]]; then
     echo 'location / { return 301 https://pssuq.org$request_uri; } }'
     echo 'server { listen 443 ssl; server_name pssuq.org; ssl_certificate /etc/letsencrypt/live/pssuq.org/fullchain.pem; ssl_certificate_key /etc/letsencrypt/live/pssuq.org/privkey.pem;'
     echo "$proxy }"
+    echo 'server { listen 443 ssl; server_name www.pssuq.org; ssl_certificate /etc/letsencrypt/live/pssuq.org/fullchain.pem; ssl_certificate_key /etc/letsencrypt/live/pssuq.org/privkey.pem; return 301 https://pssuq.org$request_uri; }'
   else
     echo 'location / { return 503; } }'
   fi
@@ -99,16 +100,16 @@ reload_vhost
 probe="pssuq-$(date +%s)-$$"
 install -d /var/www/pssuq-acme/.well-known/acme-challenge
 echo "$probe" > "/var/www/pssuq-acme/.well-known/acme-challenge/$probe"
-result=$(curl -fsS --max-time 10 "http://$domain/.well-known/acme-challenge/$probe" || true)
+result=$(curl --resolve "$domain:80:127.0.0.1" -fsS --max-time 10 "http://$domain/.well-known/acme-challenge/$probe" || true)
 unlink "/var/www/pssuq-acme/.well-known/acme-challenge/$probe"
 if [[ "$result" != "$probe" ]]; then
-  echo "App e PostgreSQL locais prontos. Aguardando DNS do domínio para este Droplet. Execute novamente após a propagação."
+  echo "A rota de validação do certificado não respondeu no Nginx do Droplet."
   exit 2
 fi
-certbot certonly --webroot -w /var/www/pssuq-acme -d "$domain" --non-interactive --agree-tos --register-unsafely-without-email --keep-until-expiring
+certbot certonly --webroot -w /var/www/pssuq-acme --cert-name "$domain" -d "$domain" -d "www.$domain" --expand --non-interactive --agree-tos --register-unsafely-without-email --keep-until-expiring
 reload_vhost
 install -d /etc/letsencrypt/renewal-hooks/deploy
 printf '#!/bin/sh\n[ "$RENEWED_LINEAGE" != /etc/letsencrypt/live/pssuq.org ] || "%s" -s reload\n' "$nginx_bin" > /etc/letsencrypt/renewal-hooks/deploy/pssuq-lab
 chmod 0755 /etc/letsencrypt/renewal-hooks/deploy/pssuq-lab
-curl --retry 4 --retry-all-errors -fsS "https://$domain/" | grep -F 'PSSUQ Lab' >/dev/null
-echo "PSSUQ Lab publicado por HTTPS."
+curl --resolve "$domain:443:127.0.0.1" --retry 4 --retry-all-errors -fsS "https://$domain/" | grep -F 'PSSUQ Lab' >/dev/null
+echo "HTTPS da aplicação confirmado no Droplet."
