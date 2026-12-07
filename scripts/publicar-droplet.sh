@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala a versão de rascunhos no Droplet Ubuntu 24.04 já administrado por ServerPilot.
+# Instala a aplicação no Droplet Ubuntu 24.04 já administrado por ServerPilot.
 set -euo pipefail
 export LC_ALL=C
 [[ $(id -u) == 0 && $(uname -m) == x86_64 ]] || { echo "Execute no console administrativo do Droplet x86_64."; exit 1; }
@@ -7,7 +7,7 @@ export LC_ALL=C
 [[ $ID == ubuntu && $VERSION_ID == 24.04 ]]
 systemctl is-active --quiet nginx-sp
 root=/opt/pssuq-lab
-release=droplet-20261207.1
+release=droplet-20261207.2
 dest="$root/$release"
 vhost=/etc/nginx-sp/http.d/pssuq-lab.conf
 domain=pssuq.org
@@ -73,14 +73,15 @@ systemctl enable pssuq-lab
 systemctl restart pssuq-lab
 for i in {1..20}; do if curl -fsS http://127.0.0.1:3157/ -o /dev/null; then break; fi; sleep 2; done
 curl -fsS http://127.0.0.1:3157/ | grep -F 'PSSUQ Lab' >/dev/null
-proxy='location / { proxy_pass http://127.0.0.1:3157; proxy_http_version 1.1; proxy_set_header Host $host; proxy_set_header X-Forwarded-Host $host; proxy_set_header X-Forwarded-Proto $scheme; proxy_set_header X-Forwarded-For $remote_addr; }'
+proxy='proxy_pass http://127.0.0.1:3157; proxy_http_version 1.1; proxy_set_header Host $host; proxy_set_header X-Forwarded-Host $host; proxy_set_header X-Forwarded-Proto $scheme; proxy_set_header X-Forwarded-For $remote_addr;'
 write_vhost() {
   echo '# Managed by PSSUQ Lab'
   echo 'server { listen 80; server_name pssuq.org www.pssuq.org; location ^~ /.well-known/acme-challenge/ { root /var/www/pssuq-acme; }'
   if [[ -s /etc/letsencrypt/live/pssuq.org/fullchain.pem && -s /etc/letsencrypt/live/pssuq.org/privkey.pem ]]; then
     echo 'location / { return 301 https://pssuq.org$request_uri; } }'
     echo 'server { listen 443 ssl; server_name pssuq.org; ssl_certificate /etc/letsencrypt/live/pssuq.org/fullchain.pem; ssl_certificate_key /etc/letsencrypt/live/pssuq.org/privkey.pem;'
-    echo "$proxy }"
+    echo "location ^~ /sessao/ { access_log off; add_header Referrer-Policy no-referrer always; $proxy }"
+    echo "location / { $proxy } }"
     echo 'server { listen 443 ssl; server_name www.pssuq.org; ssl_certificate /etc/letsencrypt/live/pssuq.org/fullchain.pem; ssl_certificate_key /etc/letsencrypt/live/pssuq.org/privkey.pem; return 301 https://pssuq.org$request_uri; }'
   else
     echo 'location / { return 503; } }'

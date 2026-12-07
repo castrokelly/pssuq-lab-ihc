@@ -5,12 +5,16 @@ import { getStudy, listReviewedCatalogs } from "@/server/studies";
 import StudyNavigation from "../study-navigation";
 import { studyStatus } from "../study-status";
 import OpenForm from "./open-form";
+import InviteForm from "./invite-form";
 import styles from "./opening.module.css";
 
 export const metadata = { title: "Ficha do estudo · PSSUQ Lab" };
 
 const formatDate = new Intl.DateTimeFormat("pt-BR", {
   dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo",
+});
+const reviewDate = new Intl.DateTimeFormat("pt-BR", {
+  dateStyle: "short", timeZone: "America/Sao_Paulo",
 });
 
 function catalogLanguage(language: string) {
@@ -56,7 +60,7 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
                   <span>
                     <strong>{catalog.instrumentVersion} · {catalogLanguage(catalog.language)}</strong>
                     <span>{catalog.sourceCitation}</span>
-                    <small>Revisado em <time dateTime={catalog.reviewedAt.toISOString()}>{formatDate.format(catalog.reviewedAt)}</time> (Brasília)</small>
+                    <small>Revisado em <time dateTime={catalog.reviewedAt.toISOString()}>{reviewDate.format(catalog.reviewedAt)}</time></small>
                   </span>
                 </label>
               ))}
@@ -66,7 +70,6 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
       ) : (
         <section aria-labelledby="protocolo">
           <h2 id="protocolo">Protocolo do estudo</h2>
-          {study.status === "OPEN" && <p>O roteiro e o instrumento estão fixados. A plataforma ainda não recebe respostas de participantes.</p>}
           <dl className="study-details">
             {study.openedAt && <><dt>Abertura</dt><dd><time dateTime={study.openedAt.toISOString()}>{formatDate.format(study.openedAt)}</time> (Brasília)</dd></>}
             {study.snapshot && <>
@@ -76,6 +79,7 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
           </dl>
         </section>
       )}
+      {study.status === "OPEN" && <InviteForm studyId={study.id} />}
     </main>
   );
 }

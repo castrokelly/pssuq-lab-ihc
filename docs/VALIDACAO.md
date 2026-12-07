@@ -6,6 +6,12 @@ Mestrado · 2026/02
 
 **Equipe:** [integrantes e contatos institucionais](../README.md#equipe).
 
+## Coleta por convite e catálogo inglês · 07/12/2026
+
+[verificável] Kelly informou que ela e Gotardo conferiram na noite de 06/12 os 16 itens em inglês da tabela 4 de Lewis e Sauro (2021), sem alterações. A migração 006 foi aplicada e reaplicada em PostgreSQL 17 local. Os 17 testes de domínio e 17 testes de integração passaram, assim como a verificação de tipos e o build de produção. Os testes cobrem a correspondência dos textos e da nota de Q13, a disputa entre dois envios e o rollback após falha de gravação. [Registro dos itens](CONFERENCIA_PSSUQ_V3.md) · [Testes da sessão](../tests/participant.postgres.test.ts)
+
+[verificável] Em Chrome com o build de produção local, um pesquisador de teste abriu um estudo com o catálogo inglês e gerou um convite. Em outro contexto de navegação, o participante viu primeiro as tarefas e depois as 16 afirmações em ordem, sem alternativas marcadas. A revisão preservou as escolhas e o comentário ao voltar para editar. Após confirmar e recarregar, a tela exibiu o recibo. O banco continha uma submissão com uma resposta 6, um NA, 14 brancos, o comentário e a versão de cálculo. A página coube em 390 px. Os dados desse ensaio eram fictícios.
+
 ## Edição de rascunho em produção · 07/12/2026
 
 [verificável] Em `pssuq.org`, a home atualizada respondeu com HTTP 200. Sem sessão, a rota de edição do rascunho redirecionou para `/entrar` com HTTP 307. [Versão publicada](https://github.com/castrokelly/pssuq-lab-ihc/releases/tag/droplet-20261207.1) · [Testes da versão](https://github.com/castrokelly/pssuq-lab-ihc/actions/runs/47799145302)
@@ -60,8 +66,8 @@ Mestrado · 2026/02
 ## Ainda não validado
 
 - Execução do script de criação/publicação: não realizada; o repositório já existente foi publicado pelo fluxo Git normal.
-- O [mapa dos 16 itens](CONFERENCIA_PSSUQ_V3.md) foi conferido na fonte. A redação do questionário a exibir aos participantes ainda precisa de revisão humana e importação.
-- A coleta de respostas, o painel e as exportações seguem pendentes.
+- A coleta com participantes reais e a equivalência psicométrica de uma eventual tradução brasileira ainda não foram avaliadas.
+- O painel e as exportações seguem pendentes.
 
 ## Testes de aceite a executar durante o desenvolvimento
 

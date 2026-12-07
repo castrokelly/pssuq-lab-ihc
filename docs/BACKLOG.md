@@ -10,15 +10,15 @@ Em 06/12/2026, o backlog passou a considerar Kelly e Gotardo como responsáveis 
 
 | ID | Prioridade | Responsável | Entrega e aceite | Dependência |
 |---|---|---|---|---|
-| 01 | P0 | Kelly | [Fonte, ordem e fatores conferidos preliminarmente](CONFERENCIA_PSSUQ_V3.md). Falta revisar o texto do catálogo em inglês por dois integrantes e registrar a versão aprovada. | Nenhuma |
+| 01 | P0 | Kelly + Gotardo | [Redação inglesa conferida em 06/12/2026](CONFERENCIA_PSSUQ_V3.md). Catálogo da tabela 4 registrado com os 16 itens e a nota de Q13. | Nenhuma |
 | 02 | P0 | Kelly + Gotardo | Concluído para a base `ffba550`. Remoto publicado, lockfile versionado e [CI aprovada](https://github.com/castrokelly/pssuq-lab-ihc/actions/runs/43156175376). | Acesso ao GitHub |
 | 03 | P0 | Kelly | Wireframes de gestão, sessão, formulário e painel; revisão por teclado | 01 |
 | 04 | P0 | Gotardo | Login e isolamento por proprietário implementados para criação e consulta de rascunhos. Estender autorização às próximas operações. | 02 |
 | 05 | P0 | Gotardo | Aplicar migração PostgreSQL; teste real de constraints/rollback | 02 |
 | 06 | P0 | Kelly + Gotardo | Criação e consulta verificadas em produção. Edição, abertura com catálogo revisado e congelamento do protocolo testados localmente. Faltam o encerramento e o arquivamento pela interface. | 04 e 05 para o rascunho, também 01 para abrir com o instrumento real |
-| 07 | P0 | Gotardo | Sessões com token hash, término de tarefas e idempotência | 06 |
-| 08 | P0 | Kelly | Formulário com os 16 textos canônicos; 1–7/NA/branco; sem defaults | 01,03,07 |
-| 09 | P0 | Gotardo | Persistência de 16 estados em transação; nenhuma duplicação | 05,07,08 |
+| 07 | P0 | Gotardo | Convite individual, término de tarefas e confirmação de um único envio testados localmente. | 06 |
+| 08 | P0 | Kelly | Formulário inglês com os 16 itens, escala 1–7, NA e branco exercitado no Chrome. [Registro](VALIDACAO.md) | 01,03,07 |
+| 09 | P0 | Gotardo | Transação dos 16 estados, concorrência e recuperação de falha testadas no PostgreSQL. | 05,07,08 |
 | 10 | P0 | Kelly + Gotardo | Motor de cálculo e revisão manual independente; testes verdes | 01 |
 | 11 | P0 | Kelly | Painel com 4 escores, n por fator, DP, cobertura e gráficos/tabela | 09,10 |
 | 12 | P0 | Gotardo + Kelly | CSV/JSON reprodutíveis; recálculo coincide com painel | 09,10 |

@@ -12,7 +12,7 @@ export default function OpenForm({ id, revision, children }: { id: string; revis
         <legend>Escolha o catálogo revisado que será fixado ao estudo</legend>
         {children}
       </fieldset>
-      <p>Ao abrir o estudo, o roteiro e o catálogo selecionado ficam disponíveis somente para leitura. O formulário do participante ainda está em desenvolvimento.</p>
+      <p>Ao abrir o estudo, você fixa o roteiro e o catálogo desta coleta e pode gerar um convite individual para cada participante.</p>
       {error && <p className="study-error" role="alert">{error}</p>}
       <div className="study-actions">
         {error ? (

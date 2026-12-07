@@ -103,15 +103,17 @@ export default function Home() {
 
             <section id="plataforma" aria-labelledby="titulo-plataforma" className={styles.chapter}>
               <h2 id="titulo-plataforma">Como usar a plataforma</h2>
-              <p>O PSSUQ Lab permite preparar e revisar o roteiro de um estudo. O guia e os exemplos são públicos. Para trabalhar nos seus estudos, você precisa de uma chave individual fornecida pela equipe do projeto.</p>
+              <p>Quem pesquisa prepara o estudo e distribui os convites. Quem participa abre o link individual, realiza as tarefas no sistema avaliado e responde ao questionário em inglês.</p>
               <ol className={styles.steps}>
                 <li><h3>Entre na área do pesquisador</h3><p>Selecione <Link href="/estudos">Acessar meus estudos</Link>. Na tela de entrada, informe sua chave para abrir a lista dos estudos que você administra.</p></li>
                 <li><h3>Prepare o roteiro</h3><p>Em <strong>Novo estudo</strong>, informe título, objetivo, nome e versão do sistema. Escreva uma tarefa por linha, na ordem de execução, e inclua as orientações ao participante.</p></li>
                 <li><h3>Salve e revise o rascunho</h3><p>Selecione <strong>Salvar rascunho</strong>. Em <strong>Meus estudos</strong>, abra o título e selecione <strong>Editar rascunho</strong> para ajustar os dados ou a ordem das tarefas.</p></li>
+                <li><h3>Abra o estudo e convide</h3><p>Na ficha, selecione o catálogo revisado e confirme a abertura. O roteiro e os itens ficam fixos para essa coleta. Gere e copie um convite individual para cada pessoa.</p></li>
+                <li><h3>Das tarefas ao questionário</h3><p>Ao concluir ou encerrar as tentativas no sistema avaliado, a pessoa abre os 16 itens. Pode marcar de 1 a 7, indicar que um item não se aplica ou deixá-lo em branco. Ao final, revisa as respostas e confirma um único envio.</p></li>
               </ol>
               <div className={styles.status}>
-                <strong>Coleta fechada nesta versão</strong>
-                <p>A abertura do estudo exige um catálogo do PSSUQ revisado pela equipe. O formulário do participante, o painel de resultados e a exportação de dados estão previstos para etapas futuras.</p>
+                <strong>Resultados do estudo</strong>
+                <p>O envio salva as respostas e os comentários. O painel de resultados e a exportação de dados estão em desenvolvimento.</p>
               </div>
             </section>
 

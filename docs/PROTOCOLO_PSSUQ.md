@@ -43,7 +43,7 @@ A v3 remove os antigos itens 3, 5 e 13 da versão de 19 itens e renumera os dema
 
 [verificável] Em 06/12/2026, a ordem, os conceitos e as subescalas foram conferidos na tabela 4 de Lewis e Sauro (2021), que identifica explicitamente o PSSUQ v3 em inglês. A numeração anterior foi cotejada com o apêndice de Lewis (2002). Sauro e Lewis (2016) permanece como referência bibliográfica indicada pelo autor. [Conferência documental dos 16 itens](CONFERENCIA_PSSUQ_V3.md)
 
-Este pacote não contém uma reprodução integral das perguntas. O motor de cálculo e o schema estão prontos para receber o catálogo verificado; a coleta continuará indisponível até a importação e a revisão dupla da redação canônica. O plano não afirma que o formulário completo já foi implementado.
+[verificável] Kelly e Gotardo conferiram o texto inglês da tabela 4 em 06/12/2026. A plataforma registra os 16 itens em um catálogo imutável e vincula essa versão ao estudo na abertura. [Registro da conferência](CONFERENCIA_PSSUQ_V3.md)
 
 ## Administração: sequência de uma sessão
 
@@ -66,7 +66,7 @@ Formato de sete pontos: 1 representa concordância máxima e 7 discordância má
 
 Foi localizada a publicação de Rosa et al. (2015) sobre português europeu, com **19 itens**. O resumo e os metadados foram consultados, mas o texto integral não ficou acessível. Não se verificou, nas fontes consultadas, uma validação brasileira da v3 suficiente para adotá-la como oficial. Isso é uma limitação da busca, não prova de inexistência.
 
-Se o grupo decidir atender participantes somente em português brasileiro, deverá escolher e documentar uma adaptação adequada, conferindo versão e regras, ou tratar uma tradução própria como adaptação experimental: tradução independente, síntese, retrotradução, revisão e pré-teste de compreensão. Esse trabalho não se torna validado só por ser revisado pelo grupo.
+Para um piloto em português brasileiro, a equipe pode preparar uma adaptação experimental. Recomenda-se verificar as condições para publicar a tradução, reunir traduções independentes, reconciliar diferenças e testar a compreensão com participantes do público-alvo. A revisão deve incluir instruções, itens, nota de Q13, extremos da escala e opção NA. Registre a versão e o idioma por estudo. A equivalência dos escores entre idiomas exige evidência própria. [Diretrizes da International Test Commission](https://members.intestcom.org/files/guideline_test_adaptation_2ed.pdf) · [Estudo em português europeu](https://doi.org/10.1109/CISTI.2015.7170431)
 
 ## Regras exatas do cálculo v3
 
@@ -122,10 +122,10 @@ Não declarar que a consistência interna observada em pesquisas anteriores é a
 ## Revisão antes de liberar coleta
 
 - [x] Fonte primária da versão 3 identificada, com edição, tabela e página registradas na [conferência documental](CONFERENCIA_PSSUQ_V3.md).
-- [ ] Texto dos 16 itens conferido por dois membros.
-- [ ] Redação realmente PSSUQ, não CSUQ; idioma documentado.
-- [ ] Ordem, escala e extremos originais preservados.
-- [ ] Snapshot com hash e versão persistido; edição bloqueada após abertura.
+- [x] Texto dos 16 itens conferido por Kelly e Gotardo em 06/12/2026.
+- [x] PSSUQ v3 em inglês identificado na tabela 4.
+- [x] Ordem, escala e extremos originais preservados.
+- [x] Catálogo com hash e versão persistido, com edição bloqueada após abertura.
 - [ ] NA e branco distintos no formulário, banco e exportação.
 - [ ] Motor e exemplo manual coincidem.
 - [ ] Questionário acessível por teclado e sem seleção padrão.

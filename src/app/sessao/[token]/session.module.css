@@ -1,0 +1,46 @@
+.prose, .tasks li { white-space: pre-line; }
+.tasks { padding-inline-start: 1.6rem; }
+.tasks li { margin-block: .5rem; padding-inline-start: .3rem; }
+
+.item {
+  min-inline-size: 0;
+  margin: 2rem 0;
+  padding: .65rem 1rem 1rem;
+  border: 1px solid #b4c2b9;
+  border-radius: .5rem;
+  background: white;
+}
+.item legend { max-width: 100%; padding: 0 .3rem; font-weight: 650; }
+.scale { margin: 0 0 .55rem; color: #49564f; }
+.options { display: flex; flex-wrap: wrap; gap: .4rem; }
+.options label {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .35rem .55rem;
+  border: 1px solid #aab7af;
+  border-radius: .35rem;
+  cursor: pointer;
+}
+.options label:has(input:checked) { background: #e1ece5; border-color: var(--accent); }
+.options input { margin: 0; accent-color: var(--accent); }
+.itemActions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem 1.5rem; margin-top: .65rem; }
+.itemActions details[open] { flex-basis: 100%; }
+.itemActions summary { color: var(--accent); cursor: pointer; }
+.itemActions summary:focus-visible { outline: 3px solid #bb5e13; outline-offset: 3px; }
+.itemActions textarea {
+  display: block;
+  width: 100%;
+  margin-top: .5rem;
+  padding: .5rem;
+  border: 1px solid #77847f;
+  border-radius: .35rem;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.review { padding-inline-start: 1.6rem; }
+.review li { padding: .6rem .3rem; border-bottom: 1px solid #ccd4ce; }
+.review strong { display: block; color: var(--accent); }
+.review p { margin: .25rem 0; }

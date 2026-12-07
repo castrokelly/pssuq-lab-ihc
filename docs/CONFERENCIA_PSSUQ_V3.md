@@ -1,6 +1,6 @@
 # Conferência documental dos 16 itens do PSSUQ v3
 
-[verificável] Em 06/12/2026, os itens Q1 a Q16 da versão inglesa do *Post-Study System Usability Questionnaire* foram conferidos na tabela dos autores. A ordem, as três subescalas e o escore geral coincidem com o motor do projeto. A revisão humana independente do texto a apresentar aos participantes continua pendente. [Tabela 4 do preprint](https://measuringu.com/wp-content/uploads/2023/10/2021_UsabilityAndUserExperienceDesignAndEvaluation_Chapter38_Preprint.pdf#page=74) · [Motor de cálculo](../src/domain/pssuq.ts)
+[verificável] Kelly Christine Alvarenga de Castro e Gotardo Campara conferiram a redação dos 16 itens na noite de 06/12/2026. Em 07/12, Kelly identificou a cópia usada como a tabela 4 de Lewis e Sauro (2021), em inglês, sem alterações. A ordem, as três subescalas e o escore geral coincidem com o motor do projeto. [Tabela 4 do preprint](https://measuringu.com/wp-content/uploads/2023/10/2021_UsabilityAndUserExperienceDesignAndEvaluation_Chapter38_Preprint.pdf#page=74) · [Motor de cálculo](../src/domain/pssuq.ts)
 
 ## Fonte e localização
 
@@ -33,6 +33,8 @@
 
 [verificável] SysUse reúne os itens de utilidade do sistema (1–6), InfoQual os de qualidade da informação (7–12) e IntQual os de qualidade da interface (13–15). O item 16 participa somente da média geral dos itens 1–16. A escala vai de 1 (concordância máxima) a 7 (discordância máxima). Uma média menor indica percepção mais favorável. [Tabela 4 e nota de escala](https://measuringu.com/wp-content/uploads/2023/10/2021_UsabilityAndUserExperienceDesignAndEvaluation_Chapter38_Preprint.pdf#page=74)
 
-## Revisão antes da coleta
+## Versão usada na coleta
 
-[verificável] O protocolo do projeto prevê que dois membros confiram a redação canônica. Este registro documenta a leitura das fontes e a correspondência conceitual. Para concluir a revisão, cada membro deve comparar o catálogo em inglês com a fonte, item por item, incluindo a nota de interface vinculada ao item 13. A equipe deve registrar os revisores, as datas, a versão do catálogo e eventuais divergências antes da liberação. [Protocolo do projeto](PROTOCOLO_PSSUQ.md#revisão-antes-de-liberar-coleta)
+[verificável] A migração 006 registra o catálogo inglês, os dois revisores e a data civil informada. Os enunciados vêm da coluna de texto de Q1 a Q16. A definição de interface da nota *b* acompanha Q13. As instruções introdutórias do formulário são da plataforma. O estudo fixa a versão do catálogo quando seu proprietário confirma a abertura. [Catálogo registrado](../db/migrations/006_reviewed_english_pssuq.sql)
+
+[verificável] O SHA-256 dos 16 enunciados, em ordem, codificados em UTF-8 e separados por uma quebra de linha LF, é `30168513e296425091bcd2967c6ecb866641378883e80809f9fcdcdae18ac11c`. O teste verifica a nota de Q13 separadamente e confere o hash de todo o catálogo armazenado no PostgreSQL. [Teste de correspondência](../tests/reviewed-english.postgres.test.ts)
