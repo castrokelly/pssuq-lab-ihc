@@ -6,6 +6,12 @@ Mestrado · 2026/02
 
 **Equipe:** [integrantes e contatos institucionais](../README.md#equipe).
 
+## Edição de rascunho em produção · 07/12/2026
+
+[verificável] Em `pssuq.org`, a home atualizada respondeu com HTTP 200. Sem sessão, a rota de edição do rascunho redirecionou para `/entrar` com HTTP 307. [Versão publicada](https://github.com/castrokelly/pssuq-lab-ihc/releases/tag/droplet-20261207.1) · [Testes da versão](https://github.com/castrokelly/pssuq-lab-ihc/actions/runs/47799145302)
+
+[verificável] A responsável confirmou a execução do teste manual na conta de produção. O roteiro consistia em alterar uma tarefa do estudo “Validação técnica · Biblioteca fictícia”, salvar e recarregar a ficha.
+
 ## Verificação preliminar em produção · 06/12/2026
 
 [verificável] A versão `droplet-20261206.2` entregou o guia em HTTPS (HTTP 200). Os dois exemplos de pontuação e o link da área do pesquisador funcionaram no Chrome em 320, 390, 768 e 1440 px. [Home publicada](https://pssuq.org/) · [Release do guia](https://github.com/castrokelly/pssuq-lab-ihc/releases/tag/droplet-20261206.2)

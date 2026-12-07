@@ -38,7 +38,7 @@ O repositório do projeto é [castrokelly/pssuq-lab-ihc](https://github.com/cast
 
 ## Produção
 
-O [guia público do PSSUQ Lab](https://pssuq.org/) está hospedado no Droplet da DigitalOcean. A versão `droplet-20261206.2` foi conferida por HTTPS em 06/12/2026. O [registro de publicação](docs/PUBLICACAO_DIGITALOCEAN.md) identifica a revisão e o ambiente.
+O [guia público do PSSUQ Lab](https://pssuq.org/) está hospedado no Droplet da DigitalOcean. A [versão com edição de rascunhos](https://github.com/castrokelly/pssuq-lab-ihc/releases/tag/droplet-20261207.1) foi conferida no domínio em 07/12/2026. O [registro de publicação](docs/PUBLICACAO_DIGITALOCEAN.md) identifica a revisão e o ambiente.
 
 ## Tecnologias
 

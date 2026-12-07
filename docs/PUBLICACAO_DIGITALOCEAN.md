@@ -22,7 +22,7 @@ Kelly informou que publicará a plataforma web **PSSUQ Lab na DigitalOcean, util
 | Repositório de código | https://github.com/castrokelly/pssuq-lab-ihc |
 | Aplicação | Next.js e React |
 | Persistência obrigatória | PostgreSQL |
-| Estado da publicação | Em 06/12/2026, a home da versão `droplet-20261206.2` respondeu em HTTPS. A validação da área do pesquisador está no [registro de testes](VALIDACAO.md). |
+| Estado da publicação | Em 07/12/2026, a versão `droplet-20261207.1` respondeu em HTTPS com o guia atualizado e a rota de edição de rascunho. A validação da área do pesquisador está no [registro de testes](VALIDACAO.md). |
 | Verificação do domínio | Na consulta inicial de 06/12/2026, servidores de nomes da Cloudflare e nenhum registro A ou AAAA na raiz |
 | Registro do domínio | Cloudflare, Inc., em 12/11/2026, segundo o RDAP de .org |
 | Serviço e região na DigitalOcean | Droplet existente em NYC3, com Nginx do ServerPilot e PostgreSQL local |
@@ -104,6 +104,7 @@ Manter visíveis:
 - [ ] Créditos, licenças, privacidade e contato publicados.
 - [ ] Fluxo criar estudo -> coletar -> analisar -> exportar validado.
 - [x] Guia público verificado em 06/12/2026, revisão `807276a`, [release droplet-20261206.2](https://github.com/castrokelly/pssuq-lab-ihc/releases/tag/droplet-20261206.2).
+- [x] Edição de rascunhos publicada em 07/12/2026, revisão `4c7c092`, [release droplet-20261207.1](https://github.com/castrokelly/pssuq-lab-ihc/releases/tag/droplet-20261207.1).
 
 ## 6. Documentação oficial consultada em 12/11/2026
 
