@@ -30,15 +30,15 @@ Ferramenta acadêmica planejada para gerenciar estudos e coletar, analisar e exp
 
 ## Estado desta entrega
 
-Em **06/12/2026**, a área do pesquisador passou a permitir acesso por chave individual, criação de estudos em rascunho e consulta aos próprios rascunhos salvos no PostgreSQL. Cada estudo guarda objetivo, sistema, versão, tarefas e orientações ao participante. A página inicial mantém um exemplo sintético dos quatro escores.
+Em **06/12/2026**, a equipe verificou no domínio público o acesso por chave individual, a criação de um estudo e a consulta aos próprios rascunhos. A home explica como aplicar o PSSUQ e permite comparar os quatro escores de respostas sintéticas completas e incompletas. A versão `droplet-20261207.1` acrescenta a edição de rascunhos com controle de alterações concorrentes e a abertura com uma versão revisada do instrumento. O [registro de validação](docs/VALIDACAO.md) apresenta os resultados no domínio público e no ambiente local.
 
-A próxima etapa é revisar a redação canônica dos 16 itens, permitir a edição do rascunho e abrir o estudo com o instrumento revisado. O formulário do participante, a submissão de respostas, o painel e as exportações seguem no backlog.
+A [conferência preliminar dos 16 itens](docs/CONFERENCIA_PSSUQ_V3.md) identifica a fonte, a ordem e as subescalas. A equipe ainda precisa conferir o texto do catálogo em inglês antes de liberar um estudo com participantes. O formulário de coleta, o painel e as exportações seguem no backlog.
 
 O repositório do projeto é [castrokelly/pssuq-lab-ihc](https://github.com/castrokelly/pssuq-lab-ihc). O início previsto da execução do planejamento é **23/10/2026**, com entrega final em **11/12/2026**. Os comandos para conferir o remoto e enviar atualizações estão no [passo a passo](docs/PASSO_A_PASSO.md#4-publicar-o-repositório-no-github).
 
-## Publicação planejada
+## Produção
 
-O domínio **pssuq.org** foi registrado na Cloudflare em 12/11/2026. A versão preparada para a DigitalOcean inclui acesso por pesquisador e gestão de rascunhos. Em 06/12, a consulta pública inicial encontrou os servidores DNS da Cloudflare e nenhum endereço A ou AAAA no domínio principal. O endereço de produção será confirmado após a implantação e o teste de HTTPS. [Registro de publicação](docs/PUBLICACAO_DIGITALOCEAN.md)
+O [guia público do PSSUQ Lab](https://pssuq.org/) está hospedado no Droplet da DigitalOcean. A versão `droplet-20261206.2` foi conferida por HTTPS em 06/12/2026. O [registro de publicação](docs/PUBLICACAO_DIGITALOCEAN.md) identifica a revisão e o ambiente.
 
 ## Tecnologias
 

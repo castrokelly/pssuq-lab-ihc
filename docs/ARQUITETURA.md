@@ -32,7 +32,9 @@ Snapshot do instrumento: id, versão, idioma, 16 textos, instruções, rótulos 
 
 A equipe provisiona cada conta com `npm run pesquisador:criar`. O PostgreSQL armazena o hash da chave individual. Após o login, a aplicação cria uma sessão de oito horas e envia ao navegador um token de sessão em cookie HTTP-only. O encerramento da sessão revoga o token no banco.
 
-As páginas `/estudos`, `/estudos/novo` e `/estudos/[id]` consultam a identidade da sessão no servidor. A criação usa uma Server Action. A listagem e a leitura de detalhes filtram por proprietário e estado `DRAFT`. A migração 002 permite preparar o rascunho antes de associar um instrumento revisado. A restrição de banco exige um snapshot nos demais estados.
+As páginas de gestão verificam a sessão no servidor e filtram pelo proprietário. A migração 002 permite criar um rascunho antes de associar um instrumento. A rota `/estudos/[id]/editar` exige rascunho. A ação de salvamento usa o número de revisão atribuído pela migração 004. Se outro salvamento avançar a revisão, a tentativa antiga conserva os valores digitados para conciliação.
+
+A abertura exige seleção explícita do catálogo na ficha. Em uma transação, o servidor confere a revisão do rascunho, o preenchimento do roteiro, o registro de revisão do instrumento, o conteúdo dos 16 itens e o SHA-256. O estudo passa a `OPEN` com a data e o identificador exato da versão escolhida. A migração 005 protege o roteiro e o vínculo com o instrumento. A área de gestão conserva a leitura de estudos abertos, encerrados e arquivados.
 
 ## Endpoints propostos para o MVP
 
@@ -47,7 +49,7 @@ As páginas `/estudos`, `/estudos/novo` e `/estudos/[id]` consultam a identidade
 | GET /api/studies/[id]/export?format=csv | Proprietário | Respostas + metadados + escores |
 | GET /api/studies/[id]/export?format=json | Proprietário | Estrutura reprodutível com estados explícitos |
 
-A API de coleta e as transições de abertura e encerramento continuam pendentes.
+A coleta e o encerramento do estudo continuam previstos. A preparação do roteiro, a edição e a abertura usam ações do servidor no App Router.
 
 ## Transação de submissão
 

@@ -22,10 +22,10 @@ Kelly informou que publicará a plataforma web **PSSUQ Lab na DigitalOcean, util
 | Repositório de código | https://github.com/castrokelly/pssuq-lab-ihc |
 | Aplicação | Next.js e React |
 | Persistência obrigatória | PostgreSQL |
-| Estado da publicação | Código e configuração de implantação preparados. Confirmação de HTTPS e persistência em produção pendente. |
+| Estado da publicação | Em 06/12/2026, a home da versão `droplet-20261206.2` respondeu em HTTPS. A validação da área do pesquisador está no [registro de testes](VALIDACAO.md). |
 | Verificação do domínio | Na consulta inicial de 06/12/2026, servidores de nomes da Cloudflare e nenhum registro A ou AAAA na raiz |
 | Registro do domínio | Cloudflare, Inc., em 12/11/2026, segundo o RDAP de .org |
-| Serviço exato e região na DigitalOcean | A definir; proposta técnica abaixo |
+| Serviço e região na DigitalOcean | Droplet existente em NYC3, com Nginx do ServerPilot e PostgreSQL local |
 | Licença | Material autoral CC BY-SA 4.0; código também disponível em MIT, conforme LICENSE.md |
 
 A fonte pública confirma o registro do domínio. O acesso à zona DNS precisa ser verificado na conta da equipe. [RDAP de .org](https://rdap.publicinterestregistry.org/rdap/domain/pssuq.org)
@@ -98,12 +98,12 @@ Manter visíveis:
 - [ ] Autenticação e autorização testadas no servidor.
 - [ ] Banco, migrações, backup e restauração verificados.
 - [ ] Domínio sob controle do responsável e avaliação do nome concluída.
-- [ ] HTTPS e redirecionamentos funcionando.
+- [x] Em 06/12/2026, HTTPS respondeu no domínio principal. HTTP e HTTPS com www redirecionaram para https://pssuq.org/ com código 301.
 - [ ] APP_URL e callbacks de autenticação corretos.
 - [ ] Segredos fora do Git e dos logs.
 - [ ] Créditos, licenças, privacidade e contato publicados.
 - [ ] Fluxo criar estudo -> coletar -> analisar -> exportar validado.
-- [ ] Commit e data efetivos da publicação registrados.
+- [x] Guia público verificado em 06/12/2026, revisão `807276a`, [release droplet-20261206.2](https://github.com/castrokelly/pssuq-lab-ihc/releases/tag/droplet-20261206.2).
 
 ## 6. Documentação oficial consultada em 12/11/2026
 

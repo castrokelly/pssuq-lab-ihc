@@ -1,6 +1,6 @@
 import { requireResearcher } from "@/server/researcher-auth";
 import StudyNavigation from "../study-navigation";
-import DraftForm from "./draft-form";
+import DraftForm from "../draft-form";
 
 export const metadata = { title: "Novo estudo · PSSUQ Lab" };
 

@@ -1,37 +1,150 @@
-import { validateStudyDraft } from "../domain/study.ts";
-import type { StudyDraft, StudyDraftInput, StudyDraftSummary } from "../domain/study.ts";
+import type { PoolClient } from "pg";
+import { isReviewedCatalog, type InstrumentCatalogRow } from "../domain/instrument-catalog.ts";
+import { StudyDraftValidationError, validateStudyDraft } from "../domain/study.ts";
+import type { ReviewedCatalog, Study, StudyDraft, StudyDraftInput, StudyDraftSummary, StudySummary } from "../domain/study.ts";
 import { getPool } from "./db.ts";
 
-export async function createStudyDraft(ownerId: string, input: StudyDraftInput): Promise<string> {
+const studyIdPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const summaryColumns = `s.id, s.title, s.system_name AS "systemName", s.system_version AS "systemVersion", s.created_at AS "createdAt"`;
+const detailColumns = `${summaryColumns}, s.objective, s.tasks, s.participation_notice AS "participationNotice", s.revision`;
+const catalogColumns = `id, instrument_version AS "instrumentVersion", language, item_count AS "itemCount",
+  source_citation AS "sourceCitation", protocol_reviewed_at AS "reviewedAt", content::text AS "contentText",
+  content_sha256 AS "contentSha256"`;
+
+function draftValues(input: StudyDraftInput) {
   const draft = validateStudyDraft(input);
+  return [draft.title, draft.objective, draft.systemName, draft.systemVersion, JSON.stringify(draft.tasks), draft.participationNotice];
+}
+
+export async function createStudyDraft(ownerId: string, input: StudyDraftInput): Promise<string> {
+  const values = draftValues(input);
   const { rows } = await getPool().query<{ id: string }>(
     `INSERT INTO study (owner_id, title, objective, system_name, system_version, tasks, participation_notice)
      VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7)
      RETURNING id`,
-    [ownerId, draft.title, draft.objective, draft.systemName, draft.systemVersion, JSON.stringify(draft.tasks), draft.participationNotice],
+    [ownerId, ...values],
   );
   return rows[0].id;
 }
 
 export async function listStudyDrafts(ownerId: string): Promise<StudyDraftSummary[]> {
   const { rows } = await getPool().query<StudyDraftSummary>(
-    `SELECT id, title, system_name AS "systemName", system_version AS "systemVersion", created_at AS "createdAt"
-     FROM study
-     WHERE owner_id = $1 AND status = 'DRAFT'
-     ORDER BY created_at DESC, id`,
+    `SELECT ${summaryColumns} FROM study s WHERE s.owner_id = $1 AND s.status = 'DRAFT'
+     ORDER BY s.created_at DESC, s.id`,
     [ownerId],
   );
   return rows;
 }
 
 export async function getStudyDraft(ownerId: string, id: string): Promise<StudyDraft | null> {
-  if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) return null;
+  if (!studyIdPattern.test(id)) return null;
   const { rows } = await getPool().query<StudyDraft>(
-    `SELECT id, title, objective, system_name AS "systemName", system_version AS "systemVersion",
-            tasks, participation_notice AS "participationNotice", created_at AS "createdAt"
-     FROM study
-     WHERE owner_id = $1 AND id = $2 AND status = 'DRAFT'`,
+    `SELECT ${detailColumns} FROM study s WHERE s.owner_id = $1 AND s.id = $2 AND s.status = 'DRAFT'`,
     [ownerId, id],
   );
   return rows[0] ?? null;
+}
+
+export async function listStudies(ownerId: string): Promise<StudySummary[]> {
+  const { rows } = await getPool().query<StudySummary>(
+    `SELECT ${summaryColumns}, s.status FROM study s WHERE s.owner_id = $1 ORDER BY s.created_at DESC, s.id`,
+    [ownerId],
+  );
+  return rows;
+}
+
+export async function getStudy(ownerId: string, id: string): Promise<Study | null> {
+  if (!studyIdPattern.test(id)) return null;
+  const { rows } = await getPool().query<Study>(
+    `SELECT ${detailColumns}, s.status, s.opened_at AS "openedAt", s.snapshot_id AS "snapshotId",
+            CASE WHEN i.id IS NOT NULL THEN jsonb_build_object(
+              'id', i.id, 'instrumentVersion', i.instrument_version, 'language', i.language, 'sourceCitation', i.source_citation
+            ) END AS snapshot
+     FROM study s LEFT JOIN instrument_snapshot i ON i.id = s.snapshot_id
+     WHERE s.owner_id = $1 AND s.id = $2`,
+    [ownerId, id],
+  );
+  return rows[0] ?? null;
+}
+
+export async function listReviewedCatalogs(): Promise<ReviewedCatalog[]> {
+  const { rows } = await getPool().query<InstrumentCatalogRow & { id: string; reviewedAt: Date }>(
+    `SELECT ${catalogColumns} FROM instrument_snapshot
+     WHERE protocol_reviewed_at IS NOT NULL AND instrument_version = 'PSSUQ-3' AND language = 'en'
+     ORDER BY protocol_reviewed_at DESC, id`,
+  );
+  return rows.filter(isReviewedCatalog).map(({ id, instrumentVersion, language, sourceCitation, reviewedAt }) =>
+    ({ id, instrumentVersion, language, sourceCitation, reviewedAt }));
+}
+
+export async function updateStudyDraft(
+  ownerId: string,
+  id: string,
+  expectedRevision: number,
+  input: StudyDraftInput,
+): Promise<"updated" | "conflict" | "unavailable"> {
+  if (!studyIdPattern.test(id) || !Number.isSafeInteger(expectedRevision) || expectedRevision < 1) return "unavailable";
+  const values = draftValues(input);
+  const pool = getPool();
+  const result = await pool.query(
+    `UPDATE study
+     SET title = $4, objective = $5, system_name = $6, system_version = $7,
+         tasks = $8::jsonb, participation_notice = $9, revision = revision + 1
+     WHERE owner_id = $1 AND id = $2 AND status = 'DRAFT' AND revision = $3::bigint`,
+    [ownerId, id, expectedRevision, ...values],
+  );
+  if (result.rowCount === 1) return "updated";
+  const current = await pool.query(
+    "SELECT 1 FROM study WHERE owner_id = $1 AND id = $2 AND status = 'DRAFT'",
+    [ownerId, id],
+  );
+  return current.rowCount === 1 ? "conflict" : "unavailable";
+}
+
+type OpenResult = "opened" | "conflict" | "unavailable" | "catalog_unavailable" | "invalid_draft";
+
+async function openLockedDraft(
+  client: PoolClient, ownerId: string, id: string, expectedRevision: number, snapshotId: string,
+): Promise<OpenResult> {
+  const { rows: [draft] } = await client.query<StudyDraft>(
+    `SELECT ${detailColumns} FROM study s WHERE s.owner_id = $1 AND s.id = $2 AND s.status = 'DRAFT' FOR UPDATE`,
+    [ownerId, id],
+  );
+  if (!draft) return "unavailable";
+  if (draft.revision !== expectedRevision) return "conflict";
+  try {
+    validateStudyDraft(draft);
+  } catch (error) {
+    if (error instanceof StudyDraftValidationError) return "invalid_draft";
+    throw error;
+  }
+
+  if (!studyIdPattern.test(snapshotId)) return "catalog_unavailable";
+  const { rows: [catalog] } = await client.query<InstrumentCatalogRow>(
+    `SELECT ${catalogColumns} FROM instrument_snapshot WHERE id = $1 FOR SHARE`, [snapshotId],
+  );
+  if (!catalog || !isReviewedCatalog(catalog)) return "catalog_unavailable";
+  await client.query(
+    `UPDATE study SET status = 'OPEN', opened_at = now(), snapshot_id = $2, revision = revision + 1 WHERE id = $1`,
+    [id, snapshotId],
+  );
+  return "opened";
+}
+
+export async function openStudy(
+  ownerId: string, id: string, expectedRevision: number, snapshotId: string,
+): Promise<OpenResult> {
+  if (!studyIdPattern.test(id) || !Number.isSafeInteger(expectedRevision) || expectedRevision < 1) return "unavailable";
+  const client = await getPool().connect();
+  try {
+    await client.query("BEGIN");
+    const result = await openLockedDraft(client, ownerId, id, expectedRevision, snapshotId);
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
 }

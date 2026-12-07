@@ -7,8 +7,18 @@ export type StudyDraftInput = {
   participationNotice: string;
 };
 
-export type StudyDraft = StudyDraftInput & { id: string; createdAt: Date };
+export type StudyDraft = StudyDraftInput & { id: string; createdAt: Date; revision: number };
 export type StudyDraftSummary = Pick<StudyDraft, "id" | "title" | "systemName" | "systemVersion" | "createdAt">;
+export type StudyStatus = "DRAFT" | "OPEN" | "CLOSED" | "ARCHIVED";
+export type StudySummary = StudyDraftSummary & { status: StudyStatus };
+export type CatalogSummary = { id: string; instrumentVersion: string; language: string; sourceCitation: string };
+export type ReviewedCatalog = CatalogSummary & { reviewedAt: Date };
+export type Study = StudyDraft & {
+  status: StudyStatus;
+  openedAt: Date | null;
+  snapshotId: string | null;
+  snapshot: CatalogSummary | null;
+};
 
 export class StudyDraftValidationError extends Error {
   readonly field: keyof StudyDraftInput;

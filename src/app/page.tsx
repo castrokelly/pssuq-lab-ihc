@@ -103,15 +103,15 @@ export default function Home() {
 
             <section id="plataforma" aria-labelledby="titulo-plataforma" className={styles.chapter}>
               <h2 id="titulo-plataforma">Como usar a plataforma</h2>
-              <p>O PSSUQ Lab permite preparar o roteiro de um estudo e consultar seus rascunhos. O guia e os exemplos são públicos. Para trabalhar nos seus estudos, você precisa de uma chave individual fornecida pela equipe do projeto.</p>
+              <p>O PSSUQ Lab permite preparar e revisar o roteiro de um estudo. O guia e os exemplos são públicos. Para trabalhar nos seus estudos, você precisa de uma chave individual fornecida pela equipe do projeto.</p>
               <ol className={styles.steps}>
                 <li><h3>Entre na área do pesquisador</h3><p>Selecione <Link href="/estudos">Acessar meus estudos</Link>. Na tela de entrada, informe sua chave para abrir a lista dos estudos que você administra.</p></li>
                 <li><h3>Prepare o roteiro</h3><p>Em <strong>Novo estudo</strong>, informe título, objetivo, nome e versão do sistema. Escreva uma tarefa por linha, na ordem de execução, e inclua as orientações ao participante.</p></li>
-                <li><h3>Salve e consulte o rascunho</h3><p>Selecione <strong>Salvar rascunho</strong>. Nos próximos acessos, abra o título em <strong>Meus estudos</strong> para consultar a ficha e as tarefas cadastradas.</p></li>
+                <li><h3>Salve e revise o rascunho</h3><p>Selecione <strong>Salvar rascunho</strong>. Em <strong>Meus estudos</strong>, abra o título e selecione <strong>Editar rascunho</strong> para ajustar os dados ou a ordem das tarefas.</p></li>
               </ol>
               <div className={styles.status}>
                 <strong>Coleta fechada nesta versão</strong>
-                <p>A edição de rascunhos, o formulário do participante, o painel de resultados e a exportação de dados estão previstos para etapas futuras.</p>
+                <p>A abertura do estudo exige um catálogo do PSSUQ revisado pela equipe. O formulário do participante, o painel de resultados e a exportação de dados estão previstos para etapas futuras.</p>
               </div>
             </section>
 

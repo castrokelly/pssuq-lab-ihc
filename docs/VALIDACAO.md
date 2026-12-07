@@ -6,6 +6,32 @@ Mestrado · 2026/02
 
 **Equipe:** [integrantes e contatos institucionais](../README.md#equipe).
 
+## Verificação preliminar em produção · 06/12/2026
+
+[verificável] A versão `droplet-20261206.2` entregou o guia em HTTPS (HTTP 200). Os dois exemplos de pontuação e o link da área do pesquisador funcionaram no Chrome em 320, 390, 768 e 1440 px. [Home publicada](https://pssuq.org/) · [Release do guia](https://github.com/castrokelly/pssuq-lab-ihc/releases/tag/droplet-20261206.2)
+
+| Ação na versão pública | Resultado observado |
+|---|---|
+| Abrir `/estudos` e `/estudos/novo` sem sessão | As duas rotas levaram a `/entrar`. |
+| Enviar uma chave fictícia inválida | A tela de entrada exibiu a mensagem de chave inválida. |
+| Enviar uma chave sintética de formato válido e sem cadastro | A aplicação voltou a `/entrar?erro=chave` e exibiu a mensagem de chave inválida. |
+| Acessar a área autenticada | Após a equipe provisionar uma conta de teste e entrar pelo Chrome, “Meus estudos” mostrou a identidade da conta e uma lista vazia. |
+| Criar “Validação técnica · Biblioteca fictícia” | O servidor salvou um único rascunho. A ficha exibiu a versão do sistema, o estado “Rascunho · Coleta fechada” e duas tarefas na ordem cadastrada. |
+| Recarregar a ficha e voltar por “Meus estudos” | O mesmo estudo apareceu na lista e reabriu com as duas tarefas. A sessão de teste continuou conectada. |
+| Consultar a URL da mesma ficha em conexão sem sessão | HTTP 307 para `/entrar`. O isolamento entre dois pesquisadores autenticados foi exercitado em ambiente local. |
+
+## Edição de rascunhos · ambiente local
+
+[verificável] No Chrome com o build de produção e PostgreSQL 17 locais, uma conta sintética criou um rascunho, conferiu os seis campos previamente preenchidos e alterou o roteiro. A listagem e a ficha recarregada exibiram os novos valores. Um erro de validação preservou as tarefas digitadas. Ao salvar em duas abas, a segunda preservou o texto local e ofereceu a versão atual para conciliação. A tentativa de edição sem sessão levou à entrada. Uma segunda conta recebeu “Rascunho indisponível”.
+
+[verificável] A migração 004 atribuiu revisão 1 a um rascunho criado com o esquema anterior. Testes em PostgreSQL verificaram que duas edições da mesma revisão têm apenas uma vencedora e que alterações exigem proprietário e estado de rascunho.
+
+## Abertura com catálogo sintético · ambiente local
+
+[verificável] Com PostgreSQL 17 e o build de produção local, o Chrome não ofereceu um catálogo sem revisão ou com hash divergente. Com um catálogo sintético íntegro, a ficha mostrou versão, idioma, fonte e data de revisão e exigiu seleção explícita. A tentativa iniciada com o roteiro desatualizado foi rejeitada. Após a recarga e a confirmação, o proprietário recuperou o estudo aberto com o mesmo instrumento e o roteiro somente para leitura.
+
+[verificável] A migração 005 protegeu o protocolo após abertura. Os testes cobriram disputas entre abertura e edição, consultas por outro proprietário e leitura de estudos legados. Foram aprovados 17 testes de domínio, 10 testes de integração com PostgreSQL, a verificação de tipos e o build. O único rascunho criado durante a verificação no domínio público contém dados fictícios. A abertura de estudo e a edição desta revisão foram testadas localmente.
+
 ## Retomada de 06/12/2026
 
 - `npm run check` passou com 11 testes de domínio, verificação de tipos e build de produção (Next.js 16.4.6, Node.js 24.16.0).
@@ -28,8 +54,8 @@ Mestrado · 2026/02
 ## Ainda não validado
 
 - Execução do script de criação/publicação: não realizada; o repositório já existente foi publicado pelo fluxo Git normal.
-- Formulário canônico: 16 textos ainda precisam de conferência literal e importação.
-- Edição do rascunho, transições de estudo, coleta de respostas, painel e exportação seguem pendentes. Os testes de acesso a rascunhos serão ampliados quando essas operações forem implementadas.
+- O [mapa dos 16 itens](CONFERENCIA_PSSUQ_V3.md) foi conferido na fonte. A redação do questionário a exibir aos participantes ainda precisa de revisão humana e importação.
+- A coleta de respostas, o painel e as exportações seguem pendentes.
 
 ## Testes de aceite a executar durante o desenvolvimento
 

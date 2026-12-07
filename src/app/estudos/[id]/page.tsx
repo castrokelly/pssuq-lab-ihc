@@ -1,21 +1,36 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireResearcher } from "@/server/researcher-auth";
-import { getStudyDraft } from "@/server/studies";
+import { getStudy, listReviewedCatalogs } from "@/server/studies";
 import StudyNavigation from "../study-navigation";
+import { studyStatus } from "../study-status";
+import OpenForm from "./open-form";
+import styles from "./opening.module.css";
 
-export const metadata = { title: "Rascunho do estudo · PSSUQ Lab" };
+export const metadata = { title: "Ficha do estudo · PSSUQ Lab" };
+
+const formatDate = new Intl.DateTimeFormat("pt-BR", {
+  dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo",
+});
+
+function catalogLanguage(language: string) {
+  return language === "en" ? "inglês (en)" : language;
+}
 
 export default async function StudyPage({ params }: { params: Promise<{ id: string }> }) {
   const researcher = await requireResearcher();
   const { id } = await params;
-  const study = await getStudyDraft(researcher.id, id);
+  const study = await getStudy(researcher.id, id);
   if (!study) notFound();
+  const isDraft = study.status === "DRAFT";
+  const catalogs = isDraft ? await listReviewedCatalogs() : [];
 
   return (
     <main className="study-page">
       <StudyNavigation researcherName={researcher.displayName} />
       <h1>{study.title}</h1>
-      <p className="study-status">Rascunho · Coleta fechada</p>
+      <p className="study-status">{studyStatus[study.status]}{isDraft && " · Coleta fechada"}</p>
+      {isDraft && <Link className="study-button" href={`/estudos/${study.id}/editar`}>Editar rascunho</Link>}
       <dl className="study-details">
         <dt>Objetivo</dt>
         <dd>{study.objective}</dd>
@@ -28,6 +43,39 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
         <dt>Informações ao participante</dt>
         <dd>{study.participationNotice}</dd>
       </dl>
+      {isDraft ? (
+        <section aria-labelledby="abertura">
+          <h2 id="abertura">Abertura do estudo</h2>
+          {catalogs.length === 0 ? (
+            <p>A abertura depende de um catálogo revisado e íntegro dos 16 itens. Ainda não há um catálogo disponível para este estudo. Você pode continuar editando o rascunho.</p>
+          ) : (
+            <OpenForm id={study.id} revision={study.revision} key={study.revision}>
+              {catalogs.map((catalog) => (
+                <label key={catalog.id} className={styles.catalog}>
+                  <input type="radio" name="catalogo" value={catalog.id} required />
+                  <span>
+                    <strong>{catalog.instrumentVersion} · {catalogLanguage(catalog.language)}</strong>
+                    <span>{catalog.sourceCitation}</span>
+                    <small>Revisado em <time dateTime={catalog.reviewedAt.toISOString()}>{formatDate.format(catalog.reviewedAt)}</time> (Brasília)</small>
+                  </span>
+                </label>
+              ))}
+            </OpenForm>
+          )}
+        </section>
+      ) : (
+        <section aria-labelledby="protocolo">
+          <h2 id="protocolo">Protocolo do estudo</h2>
+          {study.status === "OPEN" && <p>O roteiro e o instrumento estão fixados. A plataforma ainda não recebe respostas de participantes.</p>}
+          <dl className="study-details">
+            {study.openedAt && <><dt>Abertura</dt><dd><time dateTime={study.openedAt.toISOString()}>{formatDate.format(study.openedAt)}</time> (Brasília)</dd></>}
+            {study.snapshot && <>
+              <dt>Instrumento</dt><dd>{study.snapshot.instrumentVersion} · {catalogLanguage(study.snapshot.language)}</dd>
+              <dt>Fonte registrada</dt><dd>{study.snapshot.sourceCitation}</dd>
+            </>}
+          </dl>
+        </section>
+      )}
     </main>
   );
 }

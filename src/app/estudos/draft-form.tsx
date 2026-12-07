@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import type { StudyDraftInput } from "@/domain/study";
-import { saveDraft } from "./actions";
+import type { StudyDraft, StudyDraftInput } from "@/domain/study";
+import { saveDraft } from "./draft-actions";
 
 const fields: { name: keyof StudyDraftInput; label: string; rows?: number; help?: string }[] = [
   { name: "title", label: "Título do estudo" },
@@ -14,8 +14,10 @@ const fields: { name: keyof StudyDraftInput; label: string; rows?: number; help?
   { name: "participationNotice", label: "Informações ao participante", rows: 3 },
 ];
 
-export default function DraftForm() {
-  const [state, formAction, pending] = useActionState(saveDraft, { message: "" });
+export default function DraftForm({ draft }: { draft?: StudyDraft }) {
+  const target = draft ? { id: draft.id, revision: draft.revision } : null;
+  const [state, formAction, pending] = useActionState(saveDraft.bind(null, target), { message: "" });
+  const values = state.values ?? (draft && { ...draft, tasks: draft.tasks.join("\n") });
   return (
     <form className="study-form" action={formAction}>
       {fields.map(({ name, label, rows, help }) => {
@@ -25,7 +27,7 @@ export default function DraftForm() {
           id: name,
           name,
           required: true,
-          defaultValue: state.values?.[name] ?? "",
+          defaultValue: values?.[name] ?? "",
           "aria-invalid": invalid || undefined,
           "aria-describedby": describedBy || undefined,
         };
@@ -39,10 +41,17 @@ export default function DraftForm() {
       })}
       {state.message && <p id="draft-error" className="study-error" role="alert">{state.message}</p>}
       <div className="study-actions">
-        <button className="study-button" type="submit" disabled={pending}>
-          {pending ? "Salvando…" : "Salvar rascunho"}
-        </button>
-        <Link href="/estudos">Voltar à lista</Link>
+        {state.recovery === "reopen" && draft && (
+          <a className="study-button" href={`/estudos/${draft.id}/editar`} target="_blank" rel="noopener">
+            Abrir versão atual em outra aba
+          </a>
+        )}
+        {!state.recovery && (
+          <button className="study-button" type="submit" disabled={pending}>
+            {pending ? "Salvando…" : draft ? "Salvar alterações" : "Salvar rascunho"}
+          </button>
+        )}
+        {draft && !state.recovery ? <Link href={`/estudos/${draft.id}`}>Voltar ao rascunho</Link> : <Link href="/estudos">Voltar à lista</Link>}
       </div>
     </form>
   );

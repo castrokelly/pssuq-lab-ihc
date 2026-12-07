@@ -41,7 +41,7 @@ A v3 remove os antigos itens 3, 5 e 13 da versão de 19 itens e renumera os dema
 | 15 | 18 | IntQual e geral |
 | 16 | 19 | Somente geral |
 
-A correspondência decorre da remoção dos três itens descrita por Lewis; a lista canônica da v3 deve ser conferida em Sauro e Lewis (2016), indicada pelo próprio autor como fonte para citar a versão 3. Não usar a figura do CSUQ como se fosse redação do PSSUQ: os contextos e tempos verbais diferem.
+[verificável] Em 06/12/2026, a ordem, os conceitos e as subescalas foram conferidos na tabela 4 de Lewis e Sauro (2021), que identifica explicitamente o PSSUQ v3 em inglês. A numeração anterior foi cotejada com o apêndice de Lewis (2002). Sauro e Lewis (2016) permanece como referência bibliográfica indicada pelo autor. [Conferência documental dos 16 itens](CONFERENCIA_PSSUQ_V3.md)
 
 Este pacote não contém uma reprodução integral das perguntas. O motor de cálculo e o schema estão prontos para receber o catálogo verificado; a coleta continuará indisponível até a importação e a revisão dupla da redação canônica. O plano não afirma que o formulário completo já foi implementado.
 
@@ -121,7 +121,7 @@ Não declarar que a consistência interna observada em pesquisas anteriores é a
 
 ## Revisão antes de liberar coleta
 
-- [ ] Fonte canônica da versão 3 identificada, edição/página registradas.
+- [x] Fonte primária da versão 3 identificada, com edição, tabela e página registradas na [conferência documental](CONFERENCIA_PSSUQ_V3.md).
 - [ ] Texto dos 16 itens conferido por dois membros.
 - [ ] Redação realmente PSSUQ, não CSUQ; idioma documentado.
 - [ ] Ordem, escala e extremos originais preservados.

@@ -1,16 +1,19 @@
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { test } from "node:test";
+import { StudyDraftValidationError } from "../src/domain/study.ts";
 import { getPool } from "../src/server/db.ts";
-import { createStudyDraft, getStudyDraft, listStudyDrafts } from "../src/server/studies.ts";
+import { createStudyDraft, getStudyDraft, listStudyDrafts, updateStudyDraft } from "../src/server/studies.ts";
 
 test("PostgreSQL persiste rascunho, exige catálogo fora de rascunho e separa proprietários", async (t) => {
   const pool = getPool();
   const owner = randomUUID();
   const other = randomUUID();
+  const snapshotId = randomUUID();
   t.after(async () => {
     try {
       await pool.query("DELETE FROM study WHERE owner_id = $1", [owner]);
+      await pool.query("DELETE FROM instrument_snapshot WHERE id = $1", [snapshotId]);
       await pool.query("DELETE FROM researcher WHERE id IN ($1, $2)", [owner, other]);
     } finally {
       await pool.end();
@@ -32,7 +35,7 @@ test("PostgreSQL persiste rascunho, exige catálogo fora de rascunho e separa pr
   const id = await createStudyDraft(owner, input);
   const saved = await getStudyDraft(owner, id);
   assert.ok(saved?.createdAt instanceof Date);
-  assert.deepEqual(saved, { ...input, id, createdAt: saved.createdAt });
+  assert.deepEqual(saved, { ...input, id, createdAt: saved.createdAt, revision: 1 });
   assert.deepEqual(await listStudyDrafts(owner), [{
     id, title: input.title, systemName: input.systemName, systemVersion: input.systemVersion, createdAt: saved.createdAt,
   }]);
@@ -46,4 +49,56 @@ test("PostgreSQL persiste rascunho, exige catálogo fora de rascunho e separa pr
       constraint: "study_snapshot_after_draft",
     });
   }
+
+  await t.test("somente o proprietário altera os campos e a revisão do rascunho", async () => {
+    const revised = {
+      title: "Busca revisada",
+      objective: "Avaliar a recuperação de resultados.",
+      systemName: "Catálogo público",
+      systemVersion: "2",
+      tasks: ["Abrir o catálogo.", "Buscar um artigo."],
+      participationNotice: "Realize as tarefas na ordem indicada.",
+    };
+    assert.equal(await updateStudyDraft(other, id, 1, revised), "unavailable");
+    assert.equal(await updateStudyDraft(owner, randomUUID(), 1, revised), "unavailable");
+    assert.equal(await updateStudyDraft(owner, "id-inválido", 1, revised), "unavailable");
+    await assert.rejects(updateStudyDraft(owner, id, 1, { ...revised, tasks: [] }), StudyDraftValidationError);
+    assert.deepEqual(await getStudyDraft(owner, id), saved);
+    assert.equal(await updateStudyDraft(owner, id, 1, { ...revised, title: " Busca revisada " }), "updated");
+    assert.deepEqual(await getStudyDraft(owner, id), { ...saved, ...revised, revision: 2 });
+    assert.equal((await listStudyDrafts(owner))[0].title, revised.title);
+  });
+
+  await t.test("duas edições da mesma revisão preservam integralmente a que foi aceita", async () => {
+    const target = await createStudyDraft(owner, input);
+    const proposals = [
+      { ...input, title: "Proposta A", tasks: ["Tarefa A"] },
+      { ...input, title: "Proposta B", tasks: ["Tarefa B"] },
+    ];
+    const results = await Promise.all(proposals.map((proposal) => updateStudyDraft(owner, target, 1, proposal)));
+    const winner = results.indexOf("updated");
+    assert.deepEqual([...results].sort(), ["conflict", "updated"]);
+    const current = await getStudyDraft(owner, target);
+    assert.ok(current);
+    assert.deepEqual(current, { ...proposals[winner], id: target, createdAt: current.createdAt, revision: 2 });
+    assert.equal(await updateStudyDraft(owner, target, 1, input), "conflict");
+    assert.deepEqual(await getStudyDraft(owner, target), current);
+    assert.equal(await updateStudyDraft(owner, target, current.revision, input), "updated");
+  });
+
+  await t.test("rascunho aberto, encerrado ou arquivado recusa edições mesmo com a revisão original", async () => {
+    const target = await createStudyDraft(owner, input);
+    const content = JSON.stringify({ integrationFixture: snapshotId });
+    await pool.query(
+      `INSERT INTO instrument_snapshot (id, instrument_version, language, content, content_sha256, source_citation)
+       VALUES ($1, 'PSSUQ-3', 'en', $2, $3, 'Amostra sintética para teste de transição de estado')`,
+      [snapshotId, content, createHash("sha256").update(content).digest("hex")],
+    );
+    for (const status of ["OPEN", "CLOSED", "ARCHIVED"]) {
+      await pool.query("UPDATE study SET status = $2, snapshot_id = $3 WHERE id = $1", [target, status, snapshotId]);
+      assert.equal(await updateStudyDraft(owner, target, 1, { ...input, title: "Edição tardia" }), "unavailable");
+      const { rows } = await pool.query("SELECT title, revision, status FROM study WHERE id = $1", [target]);
+      assert.deepEqual(rows[0], { title: input.title, revision: 1, status });
+    }
+  });
 });

@@ -77,9 +77,9 @@ Se Gotardo precisar de acesso ao repositório, confirmar com ele o nome de usuá
 
 ## 5. Congelar o instrumento
 
-1. Conferir os 16 textos do PSSUQ v3 na fonte canônica citada.
-2. Criar catálogo versionado com id/número/texto, idioma, instruções, rótulos e fonte.
-3. Calcular SHA-256 do JSON canônico estável.
+1. Conferir os 16 textos do PSSUQ v3 com a tabela identificada na [conferência documental](CONFERENCIA_PSSUQ_V3.md).
+2. Preparar o conteúdo com `instructions`, `scale` e `items`. Cada item tem `number` e `text`, em ordem de 1 a 16. Preservar a definição de interface associada ao item 13 no campo `note` do item ou nas instruções, e exibi-la no futuro formulário. A escala documenta `min` 1, `max` 7, `minLabel` “Strongly agree”, `maxLabel` “Strongly disagree” e `notApplicable` “Not applicable” ou sua abreviação.
+3. Para `content_sha256`, calcular SHA-256 sobre os bytes UTF-8 de `content::text` do PostgreSQL, após a conversão do JSON em `jsonb`. Isso torna o resultado independente da indentação do arquivo de entrada.
 4. Kelly e Gotardo conferem os itens na fonte e revisam a correspondência dos fatores.
 5. Persistir snapshot e registrar protocol_reviewed_at.
 6. Impedir alteração em snapshot usado; novos textos exigem novo snapshot.
@@ -89,7 +89,7 @@ Os testes matemáticos podem rodar antes dessa etapa. A redação dos itens não
 
 ## 6. Construir gestão de estudos
 
-Para testar a gestão disponível, execute `npm run pesquisador:criar -- "Pesquisador de teste"`, inicie a aplicação e entre em `/estudos` com a chave exibida. Crie um rascunho, recarregue o detalhe e volte à lista. Guarde a chave individual para reabrir a mesma conta. Edição e transições OPEN/CLOSED/ARCHIVED são os próximos incrementos.
+Para testar a gestão em desenvolvimento, execute `npm run pesquisador:criar -- "Pesquisador de teste"`, inicie a aplicação e entre em `/estudos` com a chave exibida. Crie um rascunho, abra **Editar rascunho**, altere uma tarefa e confirme o novo valor após recarregar a ficha. Para conferir alterações concorrentes, abra o mesmo rascunho em duas abas, salve na primeira e tente salvar na segunda. A segunda deve conservar o texto digitado e oferecer acesso à versão vigente.
 
 Aceite: uma conta não lê, edita, analisa ou exporta estudos de outra. Um estudo aberto não permite alterar idioma, instrumento, tarefas ou sistema avaliado. Alteração de escopo exige novo estudo.
 

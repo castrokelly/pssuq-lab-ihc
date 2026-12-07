@@ -89,7 +89,7 @@ Arquivo fornecido: Apresentação da Disciplina.pdf, 16 páginas. Conferidos tex
 | Tecnologias, entregas e datas | Conferidos no material fornecido |
 | Grupos de itens, escala e cálculo v3 | Confirmados por fontes do autor e cruzamento |
 | Ausências e médias disponíveis | Fundamentados em Lewis (2002); índices ajustados à v3 confirmados em F04 |
-| Texto integral canônico dos 16 itens | Precisa ser importado e conferido antes de liberar coleta |
+| Texto dos 16 itens em inglês | [Conferência preliminar](CONFERENCIA_PSSUQ_V3.md) na tabela 4 de Lewis e Sauro (2021). A revisão do catálogo pela equipe e a importação continuam pendentes. |
 | Validação brasileira da v3 | Não verificada nas fontes consultadas |
 | Uso sem taxa de licença | Declarado pelo próprio autor em F04; não confundir com licença dos artigos/livro |
 | Instrumento automaticamente sob CC do grupo | Não: direitos de terceiros permanecem distintos |

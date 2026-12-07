@@ -10,12 +10,12 @@ Em 06/12/2026, o backlog passou a considerar Kelly e Gotardo como responsáveis 
 
 | ID | Prioridade | Responsável | Entrega e aceite | Dependência |
 |---|---|---|---|---|
-| 01 | P0 | Kelly | Conferir v3 canônica; fonte/idioma/hash e revisão dupla registrados | Nenhuma |
+| 01 | P0 | Kelly | [Fonte, ordem e fatores conferidos preliminarmente](CONFERENCIA_PSSUQ_V3.md). Falta revisar o texto do catálogo em inglês por dois integrantes e registrar a versão aprovada. | Nenhuma |
 | 02 | P0 | Kelly + Gotardo | Concluído para a base `ffba550`. Remoto publicado, lockfile versionado e [CI aprovada](https://github.com/castrokelly/pssuq-lab-ihc/actions/runs/43156175376). | Acesso ao GitHub |
 | 03 | P0 | Kelly | Wireframes de gestão, sessão, formulário e painel; revisão por teclado | 01 |
 | 04 | P0 | Gotardo | Login e isolamento por proprietário implementados para criação e consulta de rascunhos. Estender autorização às próximas operações. | 02 |
 | 05 | P0 | Gotardo | Aplicar migração PostgreSQL; teste real de constraints/rollback | 02 |
-| 06 | P0 | Kelly + Gotardo | Criação e consulta de rascunhos implementadas. Faltam edição, abertura, encerramento e imutabilidade do protocolo após abertura. | 04 e 05 para o rascunho, também 01 para a abertura |
+| 06 | P0 | Kelly + Gotardo | Criação e consulta verificadas em produção. Edição, abertura com catálogo revisado e congelamento do protocolo testados localmente. Faltam o encerramento e o arquivamento pela interface. | 04 e 05 para o rascunho, também 01 para abrir com o instrumento real |
 | 07 | P0 | Gotardo | Sessões com token hash, término de tarefas e idempotência | 06 |
 | 08 | P0 | Kelly | Formulário com os 16 textos canônicos; 1–7/NA/branco; sem defaults | 01,03,07 |
 | 09 | P0 | Gotardo | Persistência de 16 estados em transação; nenhuma duplicação | 05,07,08 |
