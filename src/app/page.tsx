@@ -103,13 +103,13 @@ export default function Home() {
 
             <section id="plataforma" aria-labelledby="titulo-plataforma" className={styles.chapter}>
               <h2 id="titulo-plataforma">Como usar a plataforma</h2>
-              <p>Quem pesquisa prepara o estudo e distribui os convites. Quem participa abre o link individual, realiza as tarefas no sistema avaliado e responde ao questionário em inglês.</p>
+              <p>Quem pesquisa prepara o estudo e distribui os convites. Quem participa abre seu link, tenta realizar as tarefas e responde ao questionário. O pesquisador escolhe o original em inglês ou a pré-tradução experimental em português brasileiro para um piloto de compreensão.</p>
               <ol className={styles.steps}>
                 <li><h3>Entre na área do pesquisador</h3><p>Selecione <Link href="/estudos">Acessar meus estudos</Link>. Na tela de entrada, informe sua chave para abrir a lista dos estudos que você administra.</p></li>
-                <li><h3>Prepare o roteiro</h3><p>Em <strong>Novo estudo</strong>, informe título, objetivo, nome e versão do sistema. Escreva uma tarefa por linha, na ordem de execução, e inclua as orientações ao participante.</p></li>
+                <li><h3>Prepare o roteiro</h3><p>Em <strong>Novo estudo</strong>, informe título, objetivo, nome e versão do sistema. Se ele estiver na web, inclua o link para que o participante possa consultá-lo durante a avaliação. Escreva uma tarefa por linha e inclua as orientações de participação.</p></li>
                 <li><h3>Salve e revise o rascunho</h3><p>Selecione <strong>Salvar rascunho</strong>. Em <strong>Meus estudos</strong>, abra o título e selecione <strong>Editar rascunho</strong> para ajustar os dados ou a ordem das tarefas.</p></li>
-                <li><h3>Abra o estudo e convide</h3><p>Na ficha, selecione o catálogo revisado e confirme a abertura. O roteiro e os itens ficam fixos para essa coleta. Gere e copie um convite individual para cada pessoa.</p></li>
-                <li><h3>Das tarefas ao questionário</h3><p>Ao concluir ou encerrar as tentativas no sistema avaliado, a pessoa abre os 16 itens. Pode marcar de 1 a 7, indicar que um item não se aplica ou deixá-lo em branco. Ao final, revisa as respostas e confirma um único envio.</p></li>
+                <li><h3>Abra o estudo e convide</h3><p>Na ficha, escolha o instrumento e confirme a abertura. Informe quantas pessoas quer convidar e selecione <strong>Gerar convites</strong>. Cada pessoa recebe seu próprio link. Você pode compartilhar ou copiar cada convite.</p></li>
+                <li><h3>Das tarefas ao questionário</h3><p>A pessoa marca cada tarefa depois de tentá-la, mesmo que não consiga concluí-la. Ao marcar todas, seleciona <strong>Responder ao PSSUQ</strong>. Para cada um dos 16 itens, pode escolher de 1 a 7, marcar “Não se aplica” ou deixar em branco. Ao final, revisa e confirma o envio.</p></li>
               </ol>
               <div className={styles.status}>
                 <strong>Resultados do estudo</strong>

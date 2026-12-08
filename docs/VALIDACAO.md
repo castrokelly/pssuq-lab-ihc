@@ -6,6 +6,16 @@ Mestrado · 2026/02
 
 **Equipe:** [integrantes e contatos institucionais](../README.md#equipe).
 
+## Convites, checklist e referência ao sistema · 08/12/2026
+
+[verificável] Kelly confirmou o teste da versão anterior de coleta e compartilhou uma captura da sessão em produção. A home pública também exibiu a orientação para abrir o estudo e convidar. [Versão validada em produção](https://github.com/castrokelly/pssuq-lab-ihc/releases/tag/droplet-20261207.2)
+
+[verificável] Na nova versão, em Chrome local a 390 px, o pesquisador gerou três convites e depois mais um, mantendo os quatro na ficha. O navegador abriu o link individual em outra aba e copiou o endereço. O teste verificou qual convite era entregue à API de compartilhamento usando uma simulação dessa API e validou a alternativa por e-mail sem enviar mensagens.
+
+[verificável] Um participante de teste marcou uma tarefa, recarregou a aba e recuperou a marcação. Ao marcar a última tentativa, pôde avançar para o PSSUQ. O cabeçalho com o sistema e o domínio permaneceu visível durante a rolagem dos 16 itens. A prévia solicitou a página HTTPS de teste somente após o clique. O navegador encerrou a sessão com um recibo e o PostgreSQL registrou uma submissão. A migração 007 preservou os estudos anteriores sem URL.
+
+[verificável] No build final, dois estudos fictícios percorreram separadamente a coleta em inglês e a seleção explícita do piloto em português. No piloto, a página informou o idioma e o caráter experimental antes das tarefas. Os 16 enunciados, os extremos da escala, a opção “Não se aplica” e a nota do item 13 coincidiram com o catálogo brasileiro. O envio gravou 16 posições. Passaram 20 testes de domínio, 21 de integração com PostgreSQL, a verificação de tipos e o build. Este ensaio verificou o funcionamento do software. A compreensão da tradução por participantes do público-alvo ainda precisa ser testada.
+
 ## Coleta por convite e catálogo inglês · 07/12/2026
 
 [verificável] Kelly informou que ela e Gotardo conferiram na noite de 06/12 os 16 itens em inglês da tabela 4 de Lewis e Sauro (2021), sem alterações. A migração 006 foi aplicada e reaplicada em PostgreSQL 17 local. Os 17 testes de domínio e 17 testes de integração passaram, assim como a verificação de tipos e o build de produção. Os testes cobrem a correspondência dos textos e da nota de Q13, a disputa entre dois envios e o rollback após falha de gravação. [Registro dos itens](CONFERENCIA_PSSUQ_V3.md) · [Testes da sessão](../tests/participant.postgres.test.ts)

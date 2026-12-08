@@ -7,7 +7,8 @@ export LC_ALL=C
 [[ $ID == ubuntu && $VERSION_ID == 24.04 ]]
 systemctl is-active --quiet nginx-sp
 root=/opt/pssuq-lab
-release=droplet-20261207.2
+release=droplet-20261208.1
+home_marker='Gerar convites'
 dest="$root/$release"
 vhost=/etc/nginx-sp/http.d/pssuq-lab.conf
 domain=pssuq.org
@@ -72,7 +73,7 @@ systemctl daemon-reload
 systemctl enable pssuq-lab
 systemctl restart pssuq-lab
 for i in {1..20}; do if curl -fsS http://127.0.0.1:3157/ -o /dev/null; then break; fi; sleep 2; done
-curl -fsS http://127.0.0.1:3157/ | grep -F 'PSSUQ Lab' >/dev/null
+curl -fsS http://127.0.0.1:3157/ | grep -F "$home_marker" >/dev/null
 proxy='proxy_pass http://127.0.0.1:3157; proxy_http_version 1.1; proxy_set_header Host $host; proxy_set_header X-Forwarded-Host $host; proxy_set_header X-Forwarded-Proto $scheme; proxy_set_header X-Forwarded-For $remote_addr;'
 write_vhost() {
   echo '# Managed by PSSUQ Lab'
@@ -112,5 +113,5 @@ reload_vhost
 install -d /etc/letsencrypt/renewal-hooks/deploy
 printf '#!/bin/sh\n[ "$RENEWED_LINEAGE" != /etc/letsencrypt/live/pssuq.org ] || "%s" -s reload\n' "$nginx_bin" > /etc/letsencrypt/renewal-hooks/deploy/pssuq-lab
 chmod 0755 /etc/letsencrypt/renewal-hooks/deploy/pssuq-lab
-curl --resolve "$domain:443:127.0.0.1" --retry 4 --retry-all-errors -fsS "https://$domain/" | grep -F 'PSSUQ Lab' >/dev/null
+curl --resolve "$domain:443:127.0.0.1" --retry 4 --retry-all-errors -fsS "https://$domain/" | grep -F "$home_marker" >/dev/null
 echo "HTTPS da aplicação confirmado no Droplet."

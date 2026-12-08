@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
+import { pilotContent, pilotSource } from "./pilot-pt-br.ts";
 import { INSTRUMENT_VERSION, SCALES } from "./pssuq.ts";
 
 export type InstrumentCatalogRow = {
@@ -61,4 +63,17 @@ export function isReviewedCatalog(row: InstrumentCatalogRow): boolean {
     texts.add(item.text.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase());
   }
   return texts.size === row.itemCount;
+}
+
+export function isCollectionCatalog(row: InstrumentCatalogRow): boolean {
+  if (row.language === "en") return isReviewedCatalog(row);
+  if (row.language !== "pt-BR" || row.instrumentVersion !== INSTRUMENT_VERSION
+      || row.itemCount !== SCALES.overall.length || row.sourceCitation !== pilotSource
+      || row.reviewedAt !== null || !hasText(row.contentText)) return false;
+  if (createHash("sha256").update(row.contentText, "utf8").digest("hex") !== row.contentSha256) return false;
+  try {
+    return isDeepStrictEqual(JSON.parse(row.contentText), pilotContent);
+  } catch {
+    return false;
+  }
 }

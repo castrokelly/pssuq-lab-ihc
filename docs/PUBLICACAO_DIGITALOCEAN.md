@@ -32,7 +32,7 @@ A fonte pública confirma o registro do domínio. O acesso à zona DNS precisa s
 
 ## 2. Proposta técnica dentro do provedor
 
-### Publicação da versão de rascunhos no Droplet existente
+### Publicação no Droplet existente
 
 Em 06/12, Kelly definiu que a publicação deve reutilizar os recursos atuais. Qualquer gasto adicional com banco depende de autorização específica. O destino é o Droplet Ubuntu 24.04 em NYC3 com Nginx do ServerPilot. O pacote Linux com Node 24 e a aplicação compilada é produzido no GitHub para evitar consumo de memória de build no servidor.
 

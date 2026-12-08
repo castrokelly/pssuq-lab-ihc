@@ -62,7 +62,7 @@ As instruções acima são uma síntese operacional em português, não uma trad
 
 Formato de sete pontos: 1 representa concordância máxima e 7 discordância máxima. No formulário canônico em inglês, os extremos são “Strongly agree” e “Strongly disagree”; NA corresponde a “Not applicable”. Preservar a orientação original para manter comparabilidade. Os valores intermediários permanecem numerados; não inventar rótulos com nova validação implícita.
 
-**Escolha conservadora do MVP:** texto do instrumento em inglês; interface de gestão em português; participação restrita a quem compreenda as afirmações. Não apresentar simultaneamente tradução livre como se também fosse original.
+O pesquisador escolhe uma versão na abertura do estudo. Para aplicar o instrumento em inglês, recrute participantes que compreendam esse idioma. Para testar a compreensão da pré-tradução em português brasileiro, selecione **Português brasileiro · pré-tradução experimental**. O estudo fixa uma única versão. A revisão humana de 06/12/2026 se aplica ao original inglês. [Texto do piloto 1](PRE_TRADUCAO_PSSUQ_V3_PT_BR.md)
 
 Foi localizada a publicação de Rosa et al. (2015) sobre português europeu, com **19 itens**. O resumo e os metadados foram consultados, mas o texto integral não ficou acessível. Não se verificou, nas fontes consultadas, uma validação brasileira da v3 suficiente para adotá-la como oficial. Isso é uma limitação da busca, não prova de inexistência.
 

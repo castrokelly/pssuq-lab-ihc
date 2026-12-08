@@ -3,9 +3,10 @@
 import { refresh } from "next/cache";
 import { finishParticipantTasks, submitParticipantResponses } from "@/server/participants";
 
-export async function finishTasks(token: string): Promise<string> {
+export async function finishTasks(token: string, _previous: string, data: FormData): Promise<string> {
   try {
-    await finishParticipantTasks(token);
+    const result = await finishParticipantTasks(token, data.getAll("task"));
+    if (result === "TASKS_INCOMPLETE") return "Marque cada tarefa depois de terminar sua tentativa.";
   } catch {
     return "Não foi possível abrir o questionário. Tente novamente.";
   }

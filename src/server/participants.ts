@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
-import { isReviewedCatalog, type InstrumentCatalogRow } from "../domain/instrument-catalog.ts";
+import { isValidInviteCount } from "../domain/participant-invites.ts";
+import { isCollectionCatalog, type InstrumentCatalogRow } from "../domain/instrument-catalog.ts";
 import { SCORING_VERSION, validateAnswers } from "../domain/pssuq.ts";
 import type { StudyDraftInput, StudyStatus } from "../domain/study.ts";
 import { getPool } from "./db.ts";
@@ -12,13 +13,15 @@ type Instrument = {
   items: { number: number; text: string; note?: string }[];
 };
 
+type EvaluatedSystem = { systemName: string; systemVersion: string; systemUrl: string | null };
+
 export type ParticipantSession =
-  | ({ status: "CREATED" } & StudyDraftInput)
-  | { status: "TASKS_FINISHED"; title: string; sourceCitation: string; instrument: Instrument }
+  | ({ status: "CREATED"; language: string } & StudyDraftInput & EvaluatedSystem)
+  | ({ status: "TASKS_FINISHED"; language: string; title: string; sourceCitation: string; instrument: Instrument } & EvaluatedSystem)
   | { status: "SUBMITTED" }
   | { status: "CLOSED" };
 
-type SessionRow = InstrumentCatalogRow & StudyDraftInput & {
+type SessionRow = InstrumentCatalogRow & StudyDraftInput & EvaluatedSystem & {
   sessionId: string;
   sessionStatus: "CREATED" | "TASKS_FINISHED" | "SUBMITTED";
   studyStatus: StudyStatus;
@@ -46,24 +49,33 @@ async function transaction<T>(operation: (client: PoolClient) => Promise<T>): Pr
 }
 
 export async function issueParticipantInvite(ownerId: string, studyId: string): Promise<string | null> {
-  if (!uuid.test(ownerId) || !uuid.test(studyId)) return null;
+  const tokens = await issueParticipantInvites(ownerId, studyId, 1);
+  return tokens?.[0] ?? null;
+}
+
+export async function issueParticipantInvites(ownerId: string, studyId: string, count: number): Promise<string[] | null> {
+  if (!uuid.test(ownerId) || !uuid.test(studyId) || !isValidInviteCount(count)) return null;
   return transaction(async (client) => {
     const { rows: [catalog] } = await client.query<InstrumentCatalogRow>(
       `SELECT ${catalogColumns} FROM study s JOIN instrument_snapshot i ON i.id = s.snapshot_id
        WHERE s.id = $1 AND s.owner_id = $2 AND s.status = 'OPEN' FOR SHARE OF s`,
       [studyId, ownerId],
     );
-    if (!catalog || !isReviewedCatalog(catalog)) return null;
-    const token = randomBytes(32).toString("base64url");
-    await client.query("INSERT INTO evaluation_session (study_id, token_hash) VALUES ($1, $2)", [studyId, tokenHash(token)]);
-    return token;
+    if (!catalog || !isCollectionCatalog(catalog)) return null;
+    const tokens = Array.from({ length: count }, () => randomBytes(32).toString("base64url"));
+    await client.query(
+      `INSERT INTO evaluation_session (study_id, token_hash)
+       SELECT $1, hash FROM unnest($2::text[]) AS batch(hash)`,
+      [studyId, tokens.map(tokenHash)],
+    );
+    return tokens;
   });
 }
 
 async function findSession(db: Pool | PoolClient, token: string, lock: boolean): Promise<SessionRow | undefined> {
   const { rows } = await db.query<SessionRow>(
     `SELECT e.id AS "sessionId", e.status AS "sessionStatus", s.status AS "studyStatus", s.title, s.objective,
-            s.system_name AS "systemName", s.system_version AS "systemVersion", s.tasks,
+            s.system_name AS "systemName", s.system_version AS "systemVersion", s.system_url AS "systemUrl", s.tasks,
             s.participation_notice AS "participationNotice", ${catalogColumns}
      FROM evaluation_session e JOIN study s ON s.id = e.study_id JOIN instrument_snapshot i ON i.id = s.snapshot_id
      WHERE e.token_hash = $1 ${lock ? "FOR SHARE OF s FOR UPDATE OF e" : ""}`,
@@ -76,7 +88,7 @@ function participantStatus(row: SessionRow | undefined) {
   if (!row) return "UNAVAILABLE";
   if (row.sessionStatus === "SUBMITTED") return "SUBMITTED";
   if (row.studyStatus !== "OPEN") return "CLOSED";
-  if (!isReviewedCatalog(row)) return "UNAVAILABLE";
+  if (!isCollectionCatalog(row)) return "UNAVAILABLE";
   return row.sessionStatus;
 }
 
@@ -87,14 +99,14 @@ export async function getParticipantSession(token: string): Promise<ParticipantS
   const status = participantStatus(row);
   if (status === "UNAVAILABLE") return null;
   if (status === "SUBMITTED" || status === "CLOSED") return { status };
-  const { title, objective, systemName, systemVersion, tasks, participationNotice } = row;
-  if (status === "CREATED") return { status, title, objective, systemName, systemVersion, tasks, participationNotice };
+  const { language, title, objective, systemName, systemVersion, systemUrl, tasks, participationNotice } = row;
+  if (status === "CREATED") return { status, language, title, objective, systemName, systemVersion, systemUrl, tasks, participationNotice };
 
   // participantStatus verified the shape and hash of exactly these bytes. Expose only questionnaire fields.
   const { instructions, scale, items } = JSON.parse(row.contentText) as Instrument;
   const { min, max, minLabel, maxLabel, notApplicable } = scale;
   return {
-    status, title, sourceCitation: row.sourceCitation,
+    status, language, title, systemName, systemVersion, systemUrl, sourceCitation: row.sourceCitation,
     instrument: {
       instructions,
       scale: { min, max, minLabel, maxLabel, notApplicable },
@@ -103,13 +115,18 @@ export async function getParticipantSession(token: string): Promise<ParticipantS
   };
 }
 
-export async function finishParticipantTasks(token: string): Promise<"TASKS_FINISHED" | "SUBMITTED" | "CLOSED" | "UNAVAILABLE"> {
+type FinishTasksResult = "TASKS_FINISHED" | "TASKS_INCOMPLETE" | "SUBMITTED" | "CLOSED" | "UNAVAILABLE";
+
+export async function finishParticipantTasks(token: string, checkedTasks: unknown): Promise<FinishTasksResult> {
   if (!tokenFormat.test(token)) return "UNAVAILABLE";
   return transaction(async (client) => {
     const row = await findSession(client, token, true);
     if (!row) return "UNAVAILABLE";
     const status = participantStatus(row);
     if (status !== "CREATED") return status;
+    if (!Array.isArray(checkedTasks) || checkedTasks.length !== row.tasks.length) return "TASKS_INCOMPLETE";
+    const checked = new Set(checkedTasks);
+    if (!row.tasks.every((_, index) => checked.has(String(index + 1)))) return "TASKS_INCOMPLETE";
     await client.query(
       "UPDATE evaluation_session SET status = 'TASKS_FINISHED', tasks_finished_at = clock_timestamp() WHERE id = $1",
       [row.sessionId],

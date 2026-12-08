@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireResearcher } from "@/server/researcher-auth";
 import { getStudy, listReviewedCatalogs } from "@/server/studies";
+import { pilotCatalogId, pilotTitle } from "@/domain/pilot-pt-br";
 import StudyNavigation from "../study-navigation";
 import { studyStatus } from "../study-status";
 import OpenForm from "./open-form";
@@ -18,6 +19,7 @@ const reviewDate = new Intl.DateTimeFormat("pt-BR", {
 });
 
 function catalogLanguage(language: string) {
+  if (language === "pt-BR") return pilotTitle;
   return language === "en" ? "inglês (en)" : language;
 }
 
@@ -40,6 +42,10 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
         <dd>{study.objective}</dd>
         <dt>Sistema avaliado</dt>
         <dd>{study.systemName} · Versão {study.systemVersion}</dd>
+        {study.systemUrl && <>
+          <dt>Link do sistema avaliado</dt>
+          <dd><a href={study.systemUrl} rel="noopener noreferrer" target="_blank">{study.systemUrl}</a> (abre em outra aba)</dd>
+        </>}
         <dt>Tarefas da sessão</dt>
         <dd>
           <ol>{study.tasks.map((task, index) => <li key={index}>{task}</li>)}</ol>
@@ -50,22 +56,26 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
       {isDraft ? (
         <section aria-labelledby="abertura">
           <h2 id="abertura">Abertura do estudo</h2>
-          {catalogs.length === 0 ? (
-            <p>A abertura depende de um catálogo revisado e íntegro dos 16 itens. Ainda não há um catálogo disponível para este estudo. Você pode continuar editando o rascunho.</p>
-          ) : (
-            <OpenForm id={study.id} revision={study.revision} key={study.revision}>
-              {catalogs.map((catalog) => (
-                <label key={catalog.id} className={styles.catalog}>
-                  <input type="radio" name="catalogo" value={catalog.id} required />
-                  <span>
-                    <strong>{catalog.instrumentVersion} · {catalogLanguage(catalog.language)}</strong>
-                    <span>{catalog.sourceCitation}</span>
-                    <small>Revisado em <time dateTime={catalog.reviewedAt.toISOString()}>{reviewDate.format(catalog.reviewedAt)}</time></small>
-                  </span>
-                </label>
-              ))}
-            </OpenForm>
-          )}
+          <OpenForm id={study.id} revision={study.revision} key={study.revision}>
+            {catalogs.map((catalog) => (
+              <label key={catalog.id} className={styles.catalog}>
+                <input type="radio" name="catalogo" value={catalog.id} required />
+                <span>
+                  <strong>{catalog.instrumentVersion} · {catalogLanguage(catalog.language)}</strong>
+                  <span>{catalog.sourceCitation}</span>
+                  <small>Revisado em <time dateTime={catalog.reviewedAt.toISOString()}>{reviewDate.format(catalog.reviewedAt)}</time></small>
+                </span>
+              </label>
+            ))}
+            <label className={styles.catalog}>
+              <input type="radio" name="catalogo" value={pilotCatalogId} required />
+              <span>
+                <strong>{pilotTitle}</strong>
+                <span>Piloto 1 · Para testar a compreensão dos 16 itens. A equivalência com o original inglês ainda não foi avaliada.</span>
+              </span>
+            </label>
+            <Link href="/estudos/piloto-pt-br" target="_blank" rel="noreferrer">Ler os 16 itens do piloto em outra aba</Link>
+          </OpenForm>
         </section>
       ) : (
         <section aria-labelledby="protocolo">

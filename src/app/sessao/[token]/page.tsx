@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { pilotTitle } from "@/domain/pilot-pt-br";
 import { getParticipantSession } from "@/server/participants";
+import { tokenHash } from "@/server/researcher-keys";
 import TasksForm from "./tasks-form";
 import Questionnaire from "./questionnaire";
+import SystemPreview from "./system-preview";
 import styles from "./session.module.css";
 
 export const metadata: Metadata = {
@@ -29,8 +32,10 @@ export default async function SessionPage({ params }: { params: Promise<{ token:
       <main className="study-page">
         <p className="eyebrow">{session.title}</p>
         <h1>Questionário PSSUQ</h1>
+        <SystemPreview systemName={session.systemName} systemVersion={session.systemVersion} systemUrl={session.systemUrl} />
+        {session.language === "pt-BR" && <p className="study-status">{pilotTitle} · Piloto 1</p>}
         <p className="study-hint">PSSUQ v3 · James R. Lewis. Fonte do instrumento: {session.sourceCitation}</p>
-        <Questionnaire token={token} instrument={session.instrument} />
+        <Questionnaire token={token} language={session.language} instrument={session.instrument} />
       </main>
     );
   }
@@ -39,19 +44,16 @@ export default async function SessionPage({ params }: { params: Promise<{ token:
     <main className="study-page">
       <p className="eyebrow">Sessão de avaliação</p>
       <h1>{session.title}</h1>
-      <p>{session.systemName} · Versão {session.systemVersion}</p>
+      <SystemPreview systemName={session.systemName} systemVersion={session.systemVersion} systemUrl={session.systemUrl} />
       <section aria-labelledby="participacao">
         <h2 id="participacao">Sua participação</h2>
         <p className={styles.prose}>{session.objective}</p>
         <p className={styles.prose}>{session.participationNotice}</p>
-        <p>O estudo avalia o sistema. Depois de experimentar as tarefas, você poderá responder a 16 afirmações em inglês.</p>
+        <p>O estudo avalia o sistema. Depois das tarefas, você responderá a 16 afirmações {session.language === "pt-BR" ? "em português brasileiro. Este estudo usa a pré-tradução experimental do PSSUQ." : "em inglês."}</p>
       </section>
       <section aria-labelledby="tarefas">
         <h2 id="tarefas">Tarefas no sistema</h2>
-        <ol className={styles.tasks}>
-          {session.tasks.map((task, index) => <li key={index}>{task}</li>)}
-        </ol>
-        <TasksForm token={token} />
+        <TasksForm key={token} token={token} progressKey={tokenHash(token)} tasks={session.tasks} />
       </section>
     </main>
   );

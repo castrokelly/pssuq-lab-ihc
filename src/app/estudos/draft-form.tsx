@@ -10,6 +10,7 @@ const fields: { name: keyof StudyDraftInput; label: string; rows?: number; help?
   { name: "objective", label: "Objetivo", rows: 3 },
   { name: "systemName", label: "Nome do sistema avaliado" },
   { name: "systemVersion", label: "Versão do sistema" },
+  { name: "systemUrl", label: "Link do sistema avaliado (opcional)", help: "Use o endereço do app, site ou protótipo que o participante vai avaliar." },
   { name: "tasks", label: "Tarefas da sessão", rows: 4, help: "Escreva uma tarefa por linha, na ordem de execução." },
   { name: "participationNotice", label: "Informações ao participante", rows: 3 },
 ];
@@ -26,7 +27,7 @@ export default function DraftForm({ draft }: { draft?: StudyDraft }) {
         const props = {
           id: name,
           name,
-          required: true,
+          required: name !== "systemUrl",
           defaultValue: values?.[name] ?? "",
           "aria-invalid": invalid || undefined,
           "aria-describedby": describedBy || undefined,
@@ -35,7 +36,7 @@ export default function DraftForm({ draft }: { draft?: StudyDraft }) {
           <div key={name}>
             <label htmlFor={name}>{label}</label>
             {help && <p id={`${name}-help`} className="study-hint">{help}</p>}
-            {rows ? <textarea {...props} rows={rows} /> : <input {...props} type="text" />}
+            {rows ? <textarea {...props} rows={rows} /> : <input {...props} type={name === "systemUrl" ? "url" : "text"} />}
           </div>
         );
       })}

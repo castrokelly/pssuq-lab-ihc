@@ -1,26 +1,28 @@
 import type { PoolClient } from "pg";
-import { isReviewedCatalog, type InstrumentCatalogRow } from "../domain/instrument-catalog.ts";
+import { isCollectionCatalog, isReviewedCatalog, type InstrumentCatalogRow } from "../domain/instrument-catalog.ts";
+import { pilotCatalogId, pilotContent, pilotSource } from "../domain/pilot-pt-br.ts";
+import { INSTRUMENT_VERSION } from "../domain/pssuq.ts";
 import { StudyDraftValidationError, validateStudyDraft } from "../domain/study.ts";
 import type { ReviewedCatalog, Study, StudyDraft, StudyDraftInput, StudyDraftSummary, StudySummary } from "../domain/study.ts";
 import { getPool } from "./db.ts";
 
 const studyIdPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const summaryColumns = `s.id, s.title, s.system_name AS "systemName", s.system_version AS "systemVersion", s.created_at AS "createdAt"`;
-const detailColumns = `${summaryColumns}, s.objective, s.tasks, s.participation_notice AS "participationNotice", s.revision`;
+const detailColumns = `${summaryColumns}, s.system_url AS "systemUrl", s.objective, s.tasks, s.participation_notice AS "participationNotice", s.revision`;
 const catalogColumns = `id, instrument_version AS "instrumentVersion", language, item_count AS "itemCount",
   source_citation AS "sourceCitation", protocol_reviewed_at AS "reviewedAt", content::text AS "contentText",
   content_sha256 AS "contentSha256"`;
 
 function draftValues(input: StudyDraftInput) {
   const draft = validateStudyDraft(input);
-  return [draft.title, draft.objective, draft.systemName, draft.systemVersion, JSON.stringify(draft.tasks), draft.participationNotice];
+  return [draft.title, draft.objective, draft.systemName, draft.systemVersion, JSON.stringify(draft.tasks), draft.participationNotice, draft.systemUrl];
 }
 
 export async function createStudyDraft(ownerId: string, input: StudyDraftInput): Promise<string> {
   const values = draftValues(input);
   const { rows } = await getPool().query<{ id: string }>(
-    `INSERT INTO study (owner_id, title, objective, system_name, system_version, tasks, participation_notice)
-     VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7)
+    `INSERT INTO study (owner_id, title, objective, system_name, system_version, tasks, participation_notice, system_url)
+     VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, $8)
      RETURNING id`,
     [ownerId, ...values],
   );
@@ -89,9 +91,10 @@ export async function updateStudyDraft(
   const result = await pool.query(
     `UPDATE study
      SET title = $4, objective = $5, system_name = $6, system_version = $7,
-         tasks = $8::jsonb, participation_notice = $9, revision = revision + 1
+         tasks = $8::jsonb, participation_notice = $9, system_url = CASE WHEN $11 THEN $10 ELSE system_url END,
+         revision = revision + 1
      WHERE owner_id = $1 AND id = $2 AND status = 'DRAFT' AND revision = $3::bigint`,
-    [ownerId, id, expectedRevision, ...values],
+    [ownerId, id, expectedRevision, ...values, input.systemUrl !== undefined],
   );
   if (result.rowCount === 1) return "updated";
   const current = await pool.query(
@@ -102,6 +105,24 @@ export async function updateStudyDraft(
 }
 
 type OpenResult = "opened" | "conflict" | "unavailable" | "catalog_unavailable" | "invalid_draft";
+
+async function selectOpeningCatalog(client: PoolClient, selection: string) {
+  type StoredCatalog = InstrumentCatalogRow & { id: string };
+  if (!studyIdPattern.test(selection)) return;
+  if (selection === pilotCatalogId) {
+    await client.query(
+      `INSERT INTO instrument_snapshot (id, instrument_version, language, item_count, content, content_sha256, source_citation)
+       VALUES ($1, $2, 'pt-BR', 16, $3::jsonb, encode(sha256(convert_to($3::jsonb::text, 'UTF8')), 'hex'), $4)
+       ON CONFLICT DO NOTHING`,
+      [pilotCatalogId, INSTRUMENT_VERSION, JSON.stringify(pilotContent), pilotSource],
+    );
+  }
+  const { rows } = await client.query<StoredCatalog>(
+    `SELECT ${catalogColumns} FROM instrument_snapshot WHERE id = $1 AND language = $2 FOR SHARE`,
+    [selection, selection === pilotCatalogId ? "pt-BR" : "en"],
+  );
+  return rows[0];
+}
 
 async function openLockedDraft(
   client: PoolClient, ownerId: string, id: string, expectedRevision: number, snapshotId: string,
@@ -119,14 +140,11 @@ async function openLockedDraft(
     throw error;
   }
 
-  if (!studyIdPattern.test(snapshotId)) return "catalog_unavailable";
-  const { rows: [catalog] } = await client.query<InstrumentCatalogRow>(
-    `SELECT ${catalogColumns} FROM instrument_snapshot WHERE id = $1 FOR SHARE`, [snapshotId],
-  );
-  if (!catalog || !isReviewedCatalog(catalog)) return "catalog_unavailable";
+  const catalog = await selectOpeningCatalog(client, snapshotId);
+  if (!catalog || !isCollectionCatalog(catalog)) return "catalog_unavailable";
   await client.query(
     `UPDATE study SET status = 'OPEN', opened_at = now(), snapshot_id = $2, revision = revision + 1 WHERE id = $1`,
-    [id, snapshotId],
+    [id, catalog.id],
   );
   return "opened";
 }

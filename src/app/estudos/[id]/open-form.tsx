@@ -9,7 +9,7 @@ export default function OpenForm({ id, revision, children }: { id: string; revis
   return (
     <form action={action}>
       <fieldset disabled={pending}>
-        <legend>Escolha o catálogo revisado que será fixado ao estudo</legend>
+        <legend>Escolha o idioma e a versão do instrumento para este estudo</legend>
         {children}
       </fieldset>
       <p>Ao abrir o estudo, você fixa o roteiro e o catálogo desta coleta e pode gerar um convite individual para cada participante.</p>

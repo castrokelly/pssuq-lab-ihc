@@ -1,0 +1,18 @@
+.form, .share { display: grid; gap: .35rem; }
+.form label, .share label { font-weight: 650; }
+.form input, .share input {
+  padding: .6rem .75rem;
+  border: 1px solid #77847f;
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+.form input { width: 6rem; }
+.actions, .row { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; }
+.row { justify-content: space-between; }
+.invites { border-top: 1px solid #ccd4ce; list-style: none; padding: 0; }
+.invites li { border-bottom: 1px solid #ccd4ce; padding: .75rem 0; }
+.invites .actions > * { padding: .45rem .1rem; }
+.share { margin: .55rem 0; }
+.share input { width: 100%; min-width: 0; }

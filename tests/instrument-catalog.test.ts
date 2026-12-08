@@ -1,7 +1,21 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { isReviewedCatalog, type InstrumentCatalogRow } from "../src/domain/instrument-catalog.ts";
+import { isCollectionCatalog, isReviewedCatalog, type InstrumentCatalogRow } from "../src/domain/instrument-catalog.ts";
+import { pilotContent, pilotSource } from "../src/domain/pilot-pt-br.ts";
+
+test("a cópia de revisão do piloto contém as mesmas instruções, itens e nota do formulário", async () => {
+  const handout = await readFile(new URL("../docs/PRE_TRADUCAO_PSSUQ_V3_PT_BR.md", import.meta.url), "utf8");
+  assert.ok(handout.includes(pilotContent.instructions));
+  const statements = [...handout.matchAll(/^(\d+)\. (.+)$/gm)].map((match) => [Number(match[1]), match[2].trimEnd()]);
+  assert.deepEqual(statements, pilotContent.items.map(({ number, text }) => [number, text]));
+  assert.equal(statements.length, 16);
+  assert.ok(handout.includes(pilotContent.items[12].note!));
+  for (const label of [pilotContent.scale.minLabel, pilotContent.scale.maxLabel, pilotContent.scale.notApplicable]) {
+    assert.ok(handout.includes(label));
+  }
+});
 
 // Synthetic fixtures exercise the storage contract without shipping participant text.
 const instructions = "Synthetic instructions";
@@ -36,6 +50,19 @@ test("abertura requer versão, idioma, contagem, fonte e revisão concluída", (
     { reviewedAt: null }, { reviewedAt: new Date(NaN) }, { reviewedAt: new Date(Date.now() + 86_400_000) },
   ];
   for (const change of incomplete) assert.equal(isReviewedCatalog({ ...row(), ...change }), false);
+});
+
+test("coleta experimental aceita somente a edição exata do piloto brasileiro", () => {
+  const pilot = { ...row(JSON.stringify(pilotContent)), language: "pt-BR", reviewedAt: null, sourceCitation: pilotSource };
+  assert.equal(isCollectionCatalog(row()), true);
+  assert.equal(isReviewedCatalog(pilot), false);
+  assert.equal(isCollectionCatalog(pilot), true);
+  for (const overrides of [{ language: "pt" }, { instrumentVersion: "PSSUQ-2" }, { itemCount: 15 },
+    { sourceCitation: "Outra" }, { reviewedAt: new Date() }, { contentSha256: "0".repeat(64) }]) {
+    assert.equal(isCollectionCatalog({ ...pilot, ...overrides }), false);
+  }
+  const modified = row(JSON.stringify({ ...pilotContent, instructions: "Instruções diferentes" }));
+  assert.equal(isCollectionCatalog({ ...pilot, contentText: modified.contentText, contentSha256: modified.contentSha256 }), false);
 });
 
 test("conteúdo exige instruções e a escala original com opção não aplicável", () => {

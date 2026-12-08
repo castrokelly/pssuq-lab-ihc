@@ -35,7 +35,7 @@ test("PostgreSQL persiste rascunho, exige catálogo fora de rascunho e separa pr
   const id = await createStudyDraft(owner, input);
   const saved = await getStudyDraft(owner, id);
   assert.ok(saved?.createdAt instanceof Date);
-  assert.deepEqual(saved, { ...input, id, createdAt: saved.createdAt, revision: 1 });
+  assert.deepEqual(saved, { ...input, systemUrl: null, id, createdAt: saved.createdAt, revision: 1 });
   assert.deepEqual(await listStudyDrafts(owner), [{
     id, title: input.title, systemName: input.systemName, systemVersion: input.systemVersion, createdAt: saved.createdAt,
   }]);
@@ -56,6 +56,7 @@ test("PostgreSQL persiste rascunho, exige catálogo fora de rascunho e separa pr
       objective: "Avaliar a recuperação de resultados.",
       systemName: "Catálogo público",
       systemVersion: "2",
+      systemUrl: "https://catalogo.example/busca",
       tasks: ["Abrir o catálogo.", "Buscar um artigo."],
       participationNotice: "Realize as tarefas na ordem indicada.",
     };
@@ -69,6 +70,16 @@ test("PostgreSQL persiste rascunho, exige catálogo fora de rascunho e separa pr
     assert.equal((await listStudyDrafts(owner))[0].title, revised.title);
   });
 
+  await t.test("URL pode ser criada, mantida por um cliente anterior e removida explicitamente", async () => {
+    const systemUrl = "https://sistema.example/app#inicio";
+    const target = await createStudyDraft(owner, { ...input, systemUrl });
+    assert.equal((await getStudyDraft(owner, target))?.systemUrl, systemUrl);
+    assert.equal(await updateStudyDraft(owner, target, 1, input), "updated");
+    assert.equal((await getStudyDraft(owner, target))?.systemUrl, systemUrl);
+    assert.equal(await updateStudyDraft(owner, target, 2, { ...input, systemUrl: "" }), "updated");
+    assert.equal((await getStudyDraft(owner, target))?.systemUrl, null);
+  });
+
   await t.test("duas edições da mesma revisão preservam integralmente a que foi aceita", async () => {
     const target = await createStudyDraft(owner, input);
     const proposals = [
@@ -80,7 +91,7 @@ test("PostgreSQL persiste rascunho, exige catálogo fora de rascunho e separa pr
     assert.deepEqual([...results].sort(), ["conflict", "updated"]);
     const current = await getStudyDraft(owner, target);
     assert.ok(current);
-    assert.deepEqual(current, { ...proposals[winner], id: target, createdAt: current.createdAt, revision: 2 });
+    assert.deepEqual(current, { ...proposals[winner], systemUrl: null, id: target, createdAt: current.createdAt, revision: 2 });
     assert.equal(await updateStudyDraft(owner, target, 1, input), "conflict");
     assert.deepEqual(await getStudyDraft(owner, target), current);
     assert.equal(await updateStudyDraft(owner, target, current.revision, input), "updated");

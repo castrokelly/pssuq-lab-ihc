@@ -109,6 +109,7 @@ test("abertura de estudo com snapshot e revisão do rascunho no PostgreSQL", asy
     const protocolChanges: [string, string | null][] = [
       ["owner_id", other], ["title", "Outro"], ["objective", "Outro"], ["system_name", "Outro"],
       ["system_version", "Outra"], ["tasks", JSON.stringify(["Outra"])], ["participation_notice", "Outra"],
+      ["system_url", "https://destino-alterado.example/"],
       ["opened_at", null],
     ];
     for (const [column, value] of protocolChanges) {

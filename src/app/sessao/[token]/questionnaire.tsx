@@ -7,7 +7,7 @@ import styles from "./session.module.css";
 
 type Instrument = Extract<ParticipantSession, { status: "TASKS_FINISHED" }>["instrument"];
 
-export default function Questionnaire({ token, instrument }: { token: string; instrument: Instrument }) {
+export default function Questionnaire({ token, language, instrument }: { token: string; language: string; instrument: Instrument }) {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [comments, setComments] = useState<Record<number, string>>({});
   const [reviewing, setReviewing] = useState(false);
@@ -37,8 +37,8 @@ export default function Questionnaire({ token, instrument }: { token: string; in
             const choice = answers[number];
             return (
               <li key={number}>
-                <span lang="en">{text}</span>
-                <strong lang={choice === "NA" ? "en" : undefined}>{choice === "NA" ? scale.notApplicable : choice || "Em branco"}</strong>
+                <span lang={language}>{text}</span>
+                <strong lang={choice === "NA" ? language : undefined}>{choice === "NA" ? scale.notApplicable : choice || "Em branco"}</strong>
                 {comments[number] && <p className={styles.prose}>{comments[number]}</p>}
               </li>
             );
@@ -66,7 +66,7 @@ export default function Questionnaire({ token, instrument }: { token: string; in
   return (
     <section aria-labelledby="instrucoes">
       <h2 id="instrucoes" tabIndex={-1} ref={heading}>Instruções</h2>
-      <p lang="en" className={styles.prose}>{instructions}</p>
+      <p lang={language} className={styles.prose}>{instructions}</p>
       <p>Você pode deixar itens em branco e acrescentar um comentário a qualquer resposta.</p>
       {items.map(({ number, text, note }) => {
         const choice = answers[number] || "";
@@ -74,12 +74,12 @@ export default function Questionnaire({ token, instrument }: { token: string; in
         const noteId = `note-${number}`;
         return (
           <fieldset key={number} className={styles.item} aria-describedby={note ? `${noteId} ${scaleId}` : scaleId}>
-            <legend lang="en">{number}. {text}</legend>
-            {note && <p id={noteId} lang="en" className={styles.prose}>{note}</p>}
-            <p id={scaleId} lang="en" className={styles.scale}>{scale.min} · {scale.minLabel} / {scale.max} · {scale.maxLabel}</p>
+            <legend lang={language}>{number}. {text}</legend>
+            {note && <p id={noteId} lang={language} className={styles.prose}>{note}</p>}
+            <p id={scaleId} lang={language} className={styles.scale}>{scale.min} · {scale.minLabel} / {scale.max} · {scale.maxLabel}</p>
             <div className={styles.options}>
               {[...values, "NA"].map((value) => (
-                <label key={value} lang="en">
+                <label key={value} lang={language}>
                   <input type="radio" id={`item-${number}-${value}`} name={`answer-${number}`} value={value} checked={choice === value}
                     onChange={() => setAnswers({ ...answers, [number]: value })} />
                   {value === "NA" ? scale.notApplicable : value}

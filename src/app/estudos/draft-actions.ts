@@ -28,11 +28,12 @@ export async function saveDraft(
     objective: textField("objective"),
     systemName: textField("systemName"),
     systemVersion: textField("systemVersion"),
+    systemUrl: textField("systemUrl"),
     tasks: textField("tasks"),
     participationNotice: textField("participationNotice"),
   };
   const tasks = values.tasks.split(/\r?\n/).map((task) => task.trim()).filter(Boolean);
-  const input = { ...values, tasks };
+  const input = { ...values, tasks, systemUrl: formData.has("systemUrl") ? values.systemUrl : undefined };
   let studyId: string;
   try {
     if (target === null) {

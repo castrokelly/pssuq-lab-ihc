@@ -15,8 +15,21 @@ test("rascunho preserva a ordem das tarefas e remove espaços externos", () => {
   assert.deepEqual(validateStudyDraft(draft), {
     ...draft,
     title: "Estudo do catálogo",
+    systemUrl: null,
     tasks: ["Buscar um livro.", "Abrir a ficha."],
   });
+});
+
+test("link opcional do estudo aceita destinos HTTP(S), inclusive caminho e fragmento", () => {
+  assert.equal(validateStudyDraft({ ...draft, systemUrl: "  " }).systemUrl, null);
+  assert.equal(validateStudyDraft({ ...draft, systemUrl: " HTTPS://Demo.EXAMPLE:443/projeto?item=2#tarefas " }).systemUrl,
+    "https://demo.example/projeto?item=2#tarefas");
+  assert.equal(validateStudyDraft({ ...draft, systemUrl: "http://localhost:3000" }).systemUrl, "http://localhost:3000/");
+  for (const systemUrl of ["/demo", "https:demo", "https:///demo", "javascript:alert(1)", "file:///demo",
+    "https://nome:senha@exemplo.org", "https://exemplo.org/\ntarefa", "https://"]) {
+    assert.throws(() => validateStudyDraft({ ...draft, systemUrl }), (error: unknown) =>
+      error instanceof StudyDraftValidationError && error.field === "systemUrl");
+  }
 });
 
 test("rascunho identifica campos incompletos e tarefas inválidas", () => {

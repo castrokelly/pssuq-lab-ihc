@@ -34,6 +34,7 @@ export default async function StudiesPage() {
           </ul>
         )}
       </section>
+      <p><Link href="/estudos/piloto-pt-br">Ler a pré-tradução dos 16 itens para o piloto em português</Link></p>
     </main>
   );
 }

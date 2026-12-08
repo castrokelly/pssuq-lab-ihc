@@ -1,6 +1,21 @@
 .prose, .tasks li { white-space: pre-line; }
 .tasks { padding-inline-start: 1.6rem; }
 .tasks li { margin-block: .5rem; padding-inline-start: .3rem; }
+.tasks label {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border: 1px solid #b4c2b9;
+  border-radius: .4rem;
+  background: white;
+  cursor: pointer;
+}
+.tasks label:has(input:checked) { background: #e1ece5; border-color: var(--accent); }
+.tasks input { flex: none; width: 1.1rem; height: 1.1rem; margin: 0; align-self: flex-start; margin-top: .23rem; accent-color: var(--accent); }
+.tasks ~ button { margin-top: .6rem; }
+.tasks ~ button:disabled { cursor: default; }
 
 .item {
   min-inline-size: 0;
@@ -44,3 +59,36 @@
 .review li { padding: .6rem .3rem; border-bottom: 1px solid #ccd4ce; }
 .review strong { display: block; color: var(--accent); }
 .review p { margin: .25rem 0; }
+
+.systemPreview {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .2rem 1rem;
+  padding: .65rem .85rem;
+  background: #e8efe9;
+  border: 1px solid #b9c9be;
+  border-radius: .45rem;
+  box-shadow: 0 2px 5px rgb(23 35 62 / 8%);
+  line-height: 1.35;
+}
+.systemIdentity, .systemLink { display: grid; min-width: 0; }
+.systemIdentity { gap: .15rem; }
+.systemIdentity span, .systemLink > span { color: #415449; font-size: .8rem; }
+.systemIdentity > *, .systemLink > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.systemLink { max-width: min(14rem, 35vw); text-align: end; text-decoration: none; }
+.systemLink strong { text-decoration: underline; text-underline-offset: .16em; }
+.previewDisclosure { grid-column: 1 / -1; }
+.previewDisclosure button { border: 0; background: none; padding: .2rem 0; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: .16em; cursor: pointer; }
+.previewDisclosure p { margin: .25rem 0; font-size: .85rem; }
+.previewDisclosure iframe { display: block; width: 100%; height: min(30dvh, 14rem); border: 1px solid #b9c9be; background: white; }
+.systemPreview ~ section :is(input, button, textarea, summary, [tabindex]) { scroll-margin-top: 7rem; }
+.systemPreview:has(button[aria-expanded="true"]) ~ section :is(input, button, textarea, summary, [tabindex]) {
+  scroll-margin-top: calc(9rem + min(30dvh, 14rem));
+}
+@media (max-width: 450px) {
+  .systemPreview { column-gap: .6rem; padding: .5rem .6rem; font-size: .9rem; }
+}
