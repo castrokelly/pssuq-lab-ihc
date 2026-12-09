@@ -7,6 +7,29 @@ import type { ReviewedCatalog, Study, StudyDraft, StudyDraftInput, StudyDraftSum
 import { getPool } from "./db.ts";
 
 const studyIdPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+export async function deleteOwnedStudy(owner: string, id: string, title: string, status: string) {
+  if (!studyIdPattern.test(id)) return false;
+  const db = await getPool().connect();
+  try {
+    await db.query("BEGIN");
+    const target = await db.query("SELECT id FROM study WHERE owner_id=$1 AND id=$2 AND title=$3 AND status=$4 FOR UPDATE", [owner, id, title, status]);
+    if (!target.rowCount) {
+      await db.query("ROLLBACK");
+      return false;
+    }
+    await db.query("DELETE FROM item_response r USING evaluation_session e WHERE r.session_id=e.id AND e.study_id=$1", [id]);
+    await db.query("DELETE FROM evaluation_session WHERE study_id=$1", [id]);
+    await db.query("DELETE FROM study WHERE owner_id=$1 AND id=$2", [owner, id]);
+    await db.query("COMMIT");
+    return true;
+  } catch (error) {
+    await db.query("ROLLBACK");
+    throw error;
+  } finally {
+    db.release();
+  }
+}
 const summaryColumns = `s.id, s.title, s.system_name AS "systemName", s.system_version AS "systemVersion", s.created_at AS "createdAt"`;
 const detailColumns = `${summaryColumns}, s.system_url AS "systemUrl", s.objective, s.tasks, s.participation_notice AS "participationNotice", s.revision`;
 const catalogColumns = `id, instrument_version AS "instrumentVersion", language, item_count AS "itemCount",

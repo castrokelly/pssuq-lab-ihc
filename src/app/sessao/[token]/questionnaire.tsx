@@ -76,10 +76,10 @@ export default function Questionnaire({ token, language, instrument }: { token: 
           <fieldset key={number} className={styles.item} aria-describedby={note ? `${noteId} ${scaleId}` : scaleId}>
             <legend lang={language}>{number}. {text}</legend>
             {note && <p id={noteId} lang={language} className={styles.prose}>{note}</p>}
-            <p id={scaleId} lang={language} className={styles.scale}>{scale.min} · {scale.minLabel} / {scale.max} · {scale.maxLabel}</p>
+            <p id={scaleId} lang={language} className={styles.scale}><span>{scale.min} — {scale.minLabel}</span><span>{scale.max} — {scale.maxLabel}</span></p>
             <div className={styles.options}>
               {[...values, "NA"].map((value) => (
-                <label key={value} lang={language}>
+                <label key={value} lang={language} data-na={value === "NA" || undefined}>
                   <input type="radio" id={`item-${number}-${value}`} name={`answer-${number}`} value={value} checked={choice === value}
                     onChange={() => setAnswers({ ...answers, [number]: value })} />
                   {value === "NA" ? scale.notApplicable : value}

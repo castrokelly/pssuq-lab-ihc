@@ -3,7 +3,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { test } from "node:test";
 import { StudyDraftValidationError } from "../src/domain/study.ts";
 import { getPool } from "../src/server/db.ts";
-import { createStudyDraft, getStudyDraft, listStudyDrafts, updateStudyDraft } from "../src/server/studies.ts";
+import { createStudyDraft, deleteOwnedStudy, getStudyDraft, listStudyDrafts, updateStudyDraft } from "../src/server/studies.ts";
 
 test("PostgreSQL persiste rascunho, exige catálogo fora de rascunho e separa proprietários", async (t) => {
   const pool = getPool();
@@ -42,6 +42,19 @@ test("PostgreSQL persiste rascunho, exige catálogo fora de rascunho e separa pr
   assert.equal(await getStudyDraft(other, id), null);
   assert.equal(await getStudyDraft(owner, "id-inválido"), null);
   assert.deepEqual(await listStudyDrafts(other), []);
+
+  await t.test("exclusão confere proprietário e estado e remove sessões e respostas juntas", async () => {
+    const disposable = await createStudyDraft(owner, input);
+    const session = randomUUID();
+    await pool.query("INSERT INTO evaluation_session(id,study_id,token_hash) VALUES($1,$2,$3)", [session, disposable, createHash("sha256").update(session).digest("hex")]);
+    await pool.query("INSERT INTO item_response(session_id,item_number,response_state,value) VALUES($1,1,'ANSWERED',3)", [session]);
+    assert.equal(await deleteOwnedStudy(other, disposable, input.title, "DRAFT"), false);
+    assert.equal(await deleteOwnedStudy(owner, disposable, input.title, "CLOSED"), false);
+    assert.equal(await deleteOwnedStudy(owner, disposable, input.title, "DRAFT"), true);
+    assert.equal(await getStudyDraft(owner, disposable), null);
+    assert.equal((await pool.query("SELECT id FROM evaluation_session WHERE id=$1", [session])).rowCount, 0);
+    assert.equal((await pool.query("SELECT item_number FROM item_response WHERE session_id=$1", [session])).rowCount, 0);
+  });
 
   for (const status of ["OPEN", "CLOSED", "ARCHIVED"]) {
     await assert.rejects(pool.query("UPDATE study SET status = $2 WHERE id = $1", [id, status]), {

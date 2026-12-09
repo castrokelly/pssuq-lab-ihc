@@ -7,7 +7,7 @@ import StudyNavigation from "../study-navigation";
 import { studyStatus } from "../study-status";
 import OpenForm from "./open-form";
 import InviteForm from "./invite-form";
-import { changeStudyStatus } from "./status-action";
+import { changeStudyStatus, deleteStudy } from "./status-action";
 import styles from "./opening.module.css";
 
 export const metadata = { title: "Ficha do estudo · PSSUQ Lab" };
@@ -97,9 +97,17 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
         <form action={changeStudyStatus.bind(null, id, study.status === "OPEN" ? "CLOSED" : "ARCHIVED")}>
           <p>{study.status === "OPEN" ? "Ao encerrar, os convites pendentes deixam de aceitar envios. Os resultados continuam disponíveis." : "O estudo ficará na lista de arquivados, com acesso ao relatório e às exportações."}</p>
           <label><input name="confirmar" value="sim" type="checkbox" required /> {study.status === "OPEN" ? "Confirmo o encerramento da coleta" : "Confirmo o arquivamento"}</label>
-          <p><button className="study-button">{study.status === "OPEN" ? "Encerrar coleta" : "Arquivar estudo"}</button></p>
+          <p><button className={`study-button ${study.status === "OPEN" ? "study-close" : "study-archive"}`}>{study.status === "OPEN" ? "Encerrar coleta" : "Arquivar estudo"}</button></p>
         </form>
       </section>}
+      <section id="excluir" className="study-delete-area">
+        <h2>Excluir estudo</h2>
+        <p>A exclusão de <strong>{study.title}</strong> apaga permanentemente seus convites, respostas e resultados.</p>
+        <form action={deleteStudy.bind(null, id, study.title, study.status)}>
+          <label><input name="confirmar" type="checkbox" value="excluir" required /> Confirmo a exclusão deste estudo e de seus dados</label>
+          <p><button className="study-button study-delete">Excluir definitivamente</button></p>
+        </form>
+      </section>
     </main>
   );
 }

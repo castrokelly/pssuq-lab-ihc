@@ -10,6 +10,8 @@ Mestrado · 2026/02
 
 ## O que é medido
 
+Na coleta, as sete posições numéricas têm o mesmo tratamento visual. As duas âncoras identificam os extremos por escrito e a opção não aplicável tem contorno tracejado. O destaque de seleção acompanha a alternativa marcada. Esta é uma decisão de interface do PSSUQ Lab. A equipe não avaliou a equivalência de uma escala com gradiente de cores.
+
 O PSSUQ avalia a percepção de usabilidade/satisfação com o sistema após seu uso. Não mede sozinho eficiência observada, taxa de sucesso, carga cognitiva ou toda a experiência do usuário. Tem um escore geral e três subescalas. A origem é o trabalho de James R. Lewis na IBM. Referências [F01–F05](FONTES.md).
 
 ## Versões: não combinar numerações
