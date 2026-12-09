@@ -23,6 +23,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
     <StudyNavigation researcherName={researcher.displayName} />
     <Link href={`/estudos/${id}`}>Voltar à ficha do estudo</Link>
     <h1>Resultados do estudo</h1>
+    <div className="study-actions"><a href={`/estudos/${id}/exportar?formato=csv`}>Baixar CSV</a><a href={`/estudos/${id}/exportar?formato=json`}>Baixar JSON</a></div>
     <p><strong>{study.title}</strong> · {study.systemName} · Versão {study.systemVersion} · {study.status} · {study.snapshot?.language}</p>
     <p>Convites gerados: {report.invited}. No questionário, sem envio: {report.pending}. Respostas enviadas: {report.submitted}.</p>
     <section className={styles.summary}>
@@ -45,6 +46,14 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
     <div className={styles.scroll} tabIndex={0} role="region" aria-label="Respostas por item"><table><thead><tr>
       {["Item","Numéricas","Média","NA","Brancos","Comentários"].map(label => <th key={label}>{label}</th>)}
     </tr></thead><tbody>{report.items.map(i => <tr key={i.number}><th scope="row">{i.number}</th><td>{i.numeric}</td><td>{score(i.numeric ? i.sum / i.numeric : null)}</td><td>{i.na}</td><td>{i.missing}</td><td>{i.comments.length}</td></tr>)}</tbody></table></div>
+    <details className={styles.distribution} open><summary>Distribuição das respostas por item</summary>
+      <p>Cada segmento representa a proporção daquela resposta entre os envios, em ordem de 1 a 7, NA e branco.</p>
+      <div aria-hidden="true">{report.items.map(i => <div className={styles.barRow} key={i.number}><span>Q{i.number}</span><div className={styles.bar}>
+        {[...i.counts,i.na,i.missing].map((n,j) => n > 0 && <span key={j} style={{flex:n, backgroundColor: ["#164437","#296348","#447e53","#8a8843","#b67d3a","#b75738","#913631","#697683","#d4d5d6"][j]}} title={`${j < 7 ? j + 1 : j === 7 ? "NA" : "Branco"} · ${n}`}>{j < 7 ? j + 1 : j === 7 ? "NA" : "B"}</span>)}
+      </div></div>)}</div>
+      <div className={styles.scroll} tabIndex={0} role="region" aria-label="Frequências por alternativa"><table><caption>Quantidade de respostas por alternativa</caption><thead><tr>{["Item","1","2","3","4","5","6","7","NA","Branco"].map(s => <th key={s}>{s}</th>)}</tr></thead><tbody>
+        {report.items.map(i => <tr key={i.number}><th scope="row">{i.number}</th>{[...i.counts,i.na,i.missing].map((n,j) => <td key={j}>{n}</td>)}</tr>)}</tbody></table></div>
+    </details>
     <h2>Comentários</h2>
     {report.items.some(i => i.comments.length) ? report.items.filter(i => i.comments.length).map(i => <div key={i.number}><strong>Item {i.number}</strong><ul>{i.comments.map((comment,index) => <li key={index}>{comment}</li>)}</ul></div>) : <p>Nenhum comentário nas respostas enviadas.</p>}
   </main>;

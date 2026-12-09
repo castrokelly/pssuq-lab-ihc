@@ -5,3 +5,8 @@
 .scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .scroll td, .scroll th { padding: .5rem .6rem; border-bottom: 1px solid #ccd4ce; text-align: right; }
 .scroll th:first-child { text-align: left; }
+.distribution { margin-block: 2rem; }
+.distribution summary { font-weight: 700; cursor: pointer; }
+.barRow { display: grid; grid-template-columns: 3rem 1fr; align-items: center; margin: .25rem 0; }
+.bar { display: flex; height: 1.4rem; background: #e7e8e5; }
+.bar > span { overflow: hidden; text-align: center; font-size: .8rem; color: white; text-shadow: 0 1px 2px #222; }

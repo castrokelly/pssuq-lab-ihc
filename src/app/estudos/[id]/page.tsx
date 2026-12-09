@@ -7,6 +7,7 @@ import StudyNavigation from "../study-navigation";
 import { studyStatus } from "../study-status";
 import OpenForm from "./open-form";
 import InviteForm from "./invite-form";
+import { changeStudyStatus } from "./status-action";
 import styles from "./opening.module.css";
 
 export const metadata = { title: "Ficha do estudo · PSSUQ Lab" };
@@ -91,6 +92,14 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
         </section>
       )}
       {study.status === "OPEN" && <InviteForm studyId={study.id} />}
+      {(study.status === "OPEN" || study.status === "CLOSED") && <section>
+        <h2>{study.status === "OPEN" ? "Encerrar coleta" : "Arquivar estudo"}</h2>
+        <form action={changeStudyStatus.bind(null, id, study.status === "OPEN" ? "CLOSED" : "ARCHIVED")}>
+          <p>{study.status === "OPEN" ? "Ao encerrar, os convites pendentes deixam de aceitar envios. Os resultados continuam disponíveis." : "O estudo ficará na lista de arquivados, com acesso ao relatório e às exportações."}</p>
+          <label><input name="confirmar" value="sim" type="checkbox" required /> {study.status === "OPEN" ? "Confirmo o encerramento da coleta" : "Confirmo o arquivamento"}</label>
+          <p><button className="study-button">{study.status === "OPEN" ? "Encerrar coleta" : "Arquivar estudo"}</button></p>
+        </form>
+      </section>}
     </main>
   );
 }

@@ -113,7 +113,7 @@ export default function Home() {
               </ol>
               <div className={styles.status}>
                 <strong>Resultados do estudo</strong>
-                <p>Na ficha do estudo, selecione <strong>Ver resultados</strong> para consultar o escore geral, as três dimensões, os itens e os comentários das respostas enviadas.</p>
+                <p>Na ficha, selecione <strong>Ver resultados</strong> para consultar os escores, a distribuição por item e os comentários. Use <strong>Baixar CSV</strong> ou <strong>Baixar JSON</strong> para analisar as respostas. Ao fim da pesquisa, encerre a coleta e arquive o estudo pela ficha.</p>
               </div>
             </section>
 

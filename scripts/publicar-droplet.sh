@@ -7,8 +7,8 @@ export LC_ALL=C
 [[ $ID == ubuntu && $VERSION_ID == 24.04 ]]
 systemctl is-active --quiet nginx-sp
 root=/opt/pssuq-lab
-release=droplet-20261209.1
-home_marker='Ver resultados'
+release=droplet-20261209.2
+home_marker='Baixar CSV'
 dest="$root/$release"
 vhost=/etc/nginx-sp/http.d/pssuq-lab.conf
 domain=pssuq.org

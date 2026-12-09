@@ -6,6 +6,16 @@ Mestrado · 2026/02
 
 **Equipe:** [integrantes e contatos institucionais](../README.md#equipe).
 
+## Aceite de exportação e finalização · 09/12/2026
+
+[verificável] A versão de entrega passou nos 20 testes de domínio, 21 de PostgreSQL, verificação de tipos e build. Uma cópia física do banco sintético PostgreSQL 17, feita com o serviço local parado, foi restaurada em outro diretório e iniciada em porta separada. O ensaio foi executado sobre a cópia. A restauração de um backup do Droplet ainda precisa de evidência operacional.
+
+[verificável] Em Chrome, a ficha abriu o relatório pelo teclado. Com duas submissões de coberturas diferentes, o escore geral foi 4,563. A distribuição de Q1 registrou uma resposta 1 e uma resposta 7. Os quatro escores recalculados pelas colunas de itens do CSV coincidiram com os agregados do JSON. A confirmação de encerramento pelo teclado bloqueou uma tentativa de envio. A confirmação de arquivamento retirou o estudo da lista principal. A consulta em Arquivados e a exportação preservaram os dois envios. Uma conta de outro proprietário recebeu HTTP 404 na exportação.
+
+**Roteiro para a apresentação.** Em um estudo fictício, abrir o relatório, explicar um item com respostas divergentes, baixar os dois formatos e conferir uma média. Encerrar a coleta, tentar usar o convite pendente e mostrar o relatório em Arquivados. Usar a instalação local com dados sintéticos para o ensaio sem rede.
+
+**Piloto de compreensão.** Aplicar a versão experimental com pessoas do público-alvo. Após a resposta, pedir que expliquem com suas palavras as afirmações que causaram dúvida e a diferença entre NA e branco. Registrar item, dificuldade observada e decisão de revisão sem identificar a pessoa. A execução e o registro do feedback do professor sobre a dupla dependem da equipe.
+
 ## Relatório do pesquisador · 09/12/2026
 
 [verificável] A ficha de estudos abertos, encerrados e arquivados oferece **Ver resultados**. A tela usa o motor PSSUQ para calcular os quatro escores e apresenta cobertura, contagens por item e comentários das sessões enviadas. Em uma base sintética, duas pessoas com escores gerais de 2,125 e 7 produziram 4,563 tanto no relatório SQL quanto no arredondamento da média do painel. A consulta usando outro proprietário não retornou respostas.

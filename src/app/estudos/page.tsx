@@ -6,20 +6,22 @@ import { studyStatus } from "./study-status";
 
 export const metadata = { title: "Meus estudos · PSSUQ Lab" };
 
-export default async function StudiesPage() {
+export default async function StudiesPage({ searchParams }: { searchParams: Promise<{ lista?: string }> }) {
   const researcher = await requireResearcher();
-  const studies = await listStudies(researcher.id);
+  const archived = (await searchParams).lista === "arquivados";
+  const studies = (await listStudies(researcher.id)).filter(study => (study.status === "ARCHIVED") === archived);
 
   return (
     <main className="study-page">
       <StudyNavigation researcherName={researcher.displayName} />
       <div className="study-list-heading">
-        <h1>Meus estudos</h1>
+        <h1>{archived ? "Estudos arquivados" : "Meus estudos"}</h1>
         <Link className="study-button" href="/estudos/novo">Novo estudo</Link>
       </div>
+      <Link href={archived ? "/estudos" : "/estudos?lista=arquivados"}>{archived ? "Voltar a Meus estudos" : "Ver estudos arquivados"}</Link>
       <section aria-label="Estudos cadastrados">
         {studies.length === 0 ? (
-          <p>Você ainda não tem estudos. Selecione “Novo estudo” para cadastrar o sistema e as tarefas.</p>
+          <p>{archived ? "Nenhum estudo arquivado." : "Nenhum estudo nesta lista. Selecione “Novo estudo” para cadastrar o sistema e as tarefas."}</p>
         ) : (
           <ul className="study-list">
             {studies.map((study) => (
