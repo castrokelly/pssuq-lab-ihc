@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
-import { institution, team } from "../project.ts";
+import { team } from "../project.ts";
 import ItemMap from "./item-map";
 import ScoreExample from "./score-example";
 import styles from "./page.module.css";
@@ -135,11 +135,6 @@ export default function Home() {
           </div>
         </div>
       </main>
-      <footer className={styles.footer}>
-        <div><strong>PSSUQ Lab</strong> · {institution.course}</div>
-        <div>Material autoral sob <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</div>
-        <a className={styles.back} href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
-      </footer>
     </div>
   );
 }

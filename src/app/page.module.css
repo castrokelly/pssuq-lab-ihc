@@ -20,7 +20,7 @@
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .masthead { border-bottom: 1px solid var(--line); }
-.bar, .main, .footer {
+.bar, .main {
   width: min(100%, 1320px);
   max-width: none;
   margin: 0 auto;
@@ -35,7 +35,7 @@
 .affiliation { padding-left: 20px; border-left: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
 .topNav, .heroLinks { display: flex; align-items: center; gap: 25px; }
 .topNav { margin-left: auto; }
-.about, .textLink, .back { font-weight: 620; text-decoration: none; }
+.about, .textLink { font-weight: 620; text-decoration: none; }
 .about { font-size: .88rem; }
 .home .button {
   display: inline-flex;
@@ -52,7 +52,7 @@
   text-decoration: none;
 }
 .home .button:hover { background: #28594b; text-decoration: none; }
-.button span, .textLink span, .back span { font-size: 1.14em; }
+.button span, .textLink span { font-size: 1.14em; }
 .main { padding-block: 0; }
 .hero {
   display: grid;
@@ -122,8 +122,6 @@
 .team strong, .team a { display: block; }
 .team strong { font-size: .95rem; }
 .team a { font-size: .9rem; overflow-wrap: anywhere; }
-.footer { display: flex; align-items: center; gap: 5px 24px; flex-wrap: wrap; padding-block: 21px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
-.back { margin-left: auto; }
 
 @media (max-width: 820px) {
   .hero { gap: 24px; }
@@ -148,8 +146,6 @@
   .contents li a { padding: 4px 0; text-decoration: underline; }
   .dimensions > div { display: block; }
   .dimensions dt { margin-bottom: 3px; }
-  .footer { align-items: flex-start; flex-direction: column; }
-  .back { margin: 8px 0 0; }
 }
 
 @media (max-width: 375px) {

@@ -60,6 +60,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: droplet
-      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "PSSUQ Lab · $GITHUB_REF_NAME" --notes "Build Linux para o Droplet. Convites em lote e compartilhamento, checklist das tarefas, prévia do sistema avaliado e pré-tradução brasileira para o piloto." pssuq-linux-x64.tar.gz*
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "PSSUQ Lab · $GITHUB_REF_NAME" --notes "Distribuição Linux para o Droplet do PSSUQ Lab. Inclui a aplicação, as migrações e os utilitários administrativos." pssuq-linux-x64.tar.gz*
         env:
           GH_TOKEN: ${{ github.token }}

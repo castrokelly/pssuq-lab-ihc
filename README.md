@@ -4,7 +4,7 @@ Mestrado · 2026/02
 
 # PSSUQ Lab · Fundamentos da IHC
 
-Ferramenta acadêmica planejada para gerenciar estudos e coletar, analisar e exportar avaliações com o **Post-Study System Usability Questionnaire (PSSUQ), versão 3**.
+Ferramenta acadêmica para gerenciar estudos e coletar, analisar e exportar avaliações com o **Post-Study System Usability Questionnaire (PSSUQ), versão 3**.
 
 **Disciplina:** Fundamentos da Interação Humano-Computador · **Professor:** Dr. Leo Natan Paschoal · **Apresentação final:** 11/12/2026.
 
@@ -17,32 +17,21 @@ Ferramenta acadêmica planejada para gerenciar estudos e coletar, analisar e exp
 
 **Registro de 06/12/2026.** Andrey Nery Lima Bonat deixou o grupo. Kelly e Gotardo assumem os próximos passos, a apresentação e a entrega final de 11/12/2026.
 
-## Comece por aqui
+## Usar a ferramenta
 
-1. [Planejamento completo](docs/PLANEJAMENTO.md): requisitos da disciplina, escopo, cronograma, responsáveis, backlog e critérios de aceite.
-2. [Protocolo metodológico](docs/PROTOCOLO_PSSUQ.md): versão, aplicação, escala, itens por fator, ausências e interpretação.
-3. [Execução e implementação](docs/PASSO_A_PASSO.md): ambiente, comandos, sequência de desenvolvimento e roteiro de demonstração.
-4. [Arquitetura e contratos](docs/ARQUITETURA.md): entidades, rotas, integridade e decisões técnicas.
-5. [Pesquisa e referências](docs/FONTES.md): fontes primárias, achados confirmados e limitações de acesso.
-6. [Backlog](docs/BACKLOG.md) e [validação](docs/VALIDACAO.md).
-7. [Publicação na DigitalOcean e domínio pssuq.org](docs/PUBLICACAO_DIGITALOCEAN.md): decisão registrada, arquitetura proposta e preparação.
-8. [Licenciamento, domínio e plataformas comparáveis](docs/ANALISE_LICENCIAMENTO_E_PLATAFORMAS.md): pesquisa e limites do uso do instrumento e do nome.
+Acesse [Meus estudos](https://pssuq.org/estudos) com a chave de pesquisador. Cadastre o sistema, descreva as tarefas e abra a coleta. Cada convite identifica uma sessão. Depois de experimentar as tarefas, o participante responde aos 16 itens. A ficha do estudo reúne o relatório, os comentários e as exportações CSV e JSON.
 
-## Estado desta entrega
+## Documentação técnica
 
-Em **06/12/2026**, a equipe verificou no domínio público o acesso por chave individual, a criação de um estudo e a consulta aos próprios rascunhos. A home explica como aplicar o PSSUQ e permite comparar os quatro escores de respostas sintéticas completas e incompletas. A versão `droplet-20261207.1` acrescenta a edição de rascunhos com controle de alterações concorrentes e a abertura com uma versão revisada do instrumento. O [registro de validação](docs/VALIDACAO.md) apresenta os resultados no domínio público e no ambiente local.
+- [Protocolo de aplicação e cálculo](docs/PROTOCOLO_PSSUQ.md)
+- [Conferência dos itens originais](docs/CONFERENCIA_PSSUQ_V3.md)
+- [Pré-tradução experimental brasileira](docs/PRE_TRADUCAO_PSSUQ_V3_PT_BR.md)
+- [Arquitetura e persistência](docs/ARQUITETURA.md)
+- [Fontes](docs/FONTES.md)
 
-[verificável] Kelly e Gotardo conferiram os 16 itens em inglês na tabela 4 de Lewis e Sauro (2021). Ao abrir um novo estudo, o pesquisador escolhe o original inglês ou a pré-tradução experimental para um piloto em português brasileiro. Pode gerar e compartilhar convites individuais em lote. O participante consulta o sistema pelo link do roteiro, marca cada tentativa e seleciona **Responder ao PSSUQ**. Na ficha, o pesquisador consulta os escores e a distribuição por item, exporta CSV e JSON, encerra a coleta e arquiva o estudo. [Conferência do inglês](docs/CONFERENCIA_PSSUQ_V3.md) · [Pré-tradução completa](docs/PRE_TRADUCAO_PSSUQ_V3_PT_BR.md) · [Registro de validação](docs/VALIDACAO.md)
+## Demonstração com dados sintéticos
 
-O repositório do projeto é [castrokelly/pssuq-lab-ihc](https://github.com/castrokelly/pssuq-lab-ihc). O início previsto da execução do planejamento é **23/10/2026**, com entrega final em **11/12/2026**. Os comandos para conferir o remoto e enviar atualizações estão no [passo a passo](docs/PASSO_A_PASSO.md#4-publicar-o-repositório-no-github).
-
-## Produção
-
-O [guia público do PSSUQ Lab](https://pssuq.org/) está hospedado no Droplet da DigitalOcean. A [versão com edição de rascunhos](https://github.com/castrokelly/pssuq-lab-ihc/releases/tag/droplet-20261207.1) foi conferida no domínio em 07/12/2026. O [registro de publicação](docs/PUBLICACAO_DIGITALOCEAN.md) identifica a revisão e o ambiente.
-
-## Tecnologias
-
-Obrigatórias no material: **Next.js, React e PostgreSQL**, com código no GitHub. Escolhas do grupo propostas neste plano: TypeScript, App Router, driver `pg`, SQL versionado e testes nativos do Node.js. Não são exigências adicionais do professor.
+Após configurar o PostgreSQL e criar uma conta, execute `node --env-file-if-exists=.env scripts/preparar-demonstracao.mjs`. Escolha a conta responsável. O utilitário lista os estudos dessa conta e permite excluir os testes selecionados por UUID. Pressione Enter para preservar todos. A transação cria a **Área do Aluno da Universidade Fictícia X**, encerra a coleta e verifica 30 sessões distintas. Repetir o comando para a mesma conta preserva o estudo demonstrativo. Em **Meus estudos**, abra o relatório e compare as três dimensões com a média geral. Os dados são artificiais.
 
 ## Executar
 
@@ -79,7 +68,7 @@ npm run dev
 
 Na página inicial, escolha **Acessar meus estudos**, entre com a chave e selecione **Novo estudo**. Salve o rascunho e volte a **Meus estudos** para consultá-lo. Guarde a chave para os próximos acessos à mesma conta. A sessão dura oito horas e pode ser encerrada com **Sair**.
 
-O comando `npm run check` verifica domínio, tipos e build. Com o banco de desenvolvimento preparado, `npm run test:db` executa os testes de integração. Use credenciais próprias na hospedagem. [Passo a passo](docs/PASSO_A_PASSO.md)
+O comando `npm run check` verifica domínio, tipos e build. Com o banco de desenvolvimento preparado, `npm run test:db` executa os testes de integração. Use credenciais próprias na hospedagem.
 
 ## Regra central
 

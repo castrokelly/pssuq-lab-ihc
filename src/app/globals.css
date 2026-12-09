@@ -46,3 +46,4 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .study-details dt { font-weight: 700; margin-top: 20px; }
 .study-details dd { margin: 2px 0 0; white-space: pre-line; }
 .study-details ol { margin: 0; padding-left: 1.5em; }
+.site-footer { max-width: 1024px; margin: 2.5rem auto 0; padding: 1.4rem clamp(1rem, 4vw, 2.5rem); border-top: 1px solid #bdc9c2; font-size: .9rem; line-height: 1.65; }

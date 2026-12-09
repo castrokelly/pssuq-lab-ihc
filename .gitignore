@@ -11,3 +11,11 @@ data-private/
 *.log
 .DS_Store
 Thumbs.db
+
+# Material local de planejamento e entrega
+docs/PLANEJAMENTO.md
+docs/BACKLOG.md
+docs/PASSO_A_PASSO.md
+docs/VALIDACAO.md
+docs/ANALISE_LICENCIAMENTO_E_PLATAFORMAS.md
+docs/PUBLICACAO_DIGITALOCEAN.md
