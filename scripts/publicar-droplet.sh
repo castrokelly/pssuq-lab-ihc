@@ -147,7 +147,8 @@ reload_vhost() {
 reload_vhost
 probe="pssuq-$(date +%s)-$$"
 install -d /var/www/pssuq-acme/.well-known/acme-challenge
-echo "$probe" > "/var/www/pssuq-acme/.well-known/acme-challenge/$probe"
+printf '%s\n' "$probe" > "$work/acme-probe"
+install -m 0644 "$work/acme-probe" "/var/www/pssuq-acme/.well-known/acme-challenge/$probe"
 result=$(curl --resolve "$domain:80:127.0.0.1" -fsS --max-time 10 "http://$domain/.well-known/acme-challenge/$probe" || true)
 unlink "/var/www/pssuq-acme/.well-known/acme-challenge/$probe"
 if [[ "$result" != "$probe" ]]; then
