@@ -15,8 +15,6 @@ Ferramenta acadêmica para gerenciar estudos e coletar, analisar e exportar aval
 | Gotardo Campara | [gotardo.campara@pucpr.edu.br](mailto:gotardo.campara@pucpr.edu.br) |
 | Kelly Christine Alvarenga de Castro | [christine.kelly@pucpr.edu.br](mailto:christine.kelly@pucpr.edu.br) |
 
-**Registro de 06/12/2026.** Andrey Nery Lima Bonat deixou o grupo. Kelly e Gotardo assumem os próximos passos, a apresentação e a entrega final de 11/12/2026.
-
 ## Usar a ferramenta
 
 Acesse [Meus estudos](https://pssuq.org/estudos) com a chave de pesquisador. Cadastre o sistema, descreva as tarefas e abra a coleta. Cada convite identifica uma sessão. Depois de experimentar as tarefas, o participante responde aos 16 itens. A ficha do estudo reúne o relatório, os comentários e as exportações CSV e JSON.
