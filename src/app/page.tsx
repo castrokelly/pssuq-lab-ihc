@@ -113,7 +113,7 @@ export default function Home() {
               </ol>
               <div className={styles.status}>
                 <strong>Resultados do estudo</strong>
-                <p>O envio salva as respostas e os comentários. O painel de resultados e a exportação de dados estão em desenvolvimento.</p>
+                <p>Na ficha do estudo, selecione <strong>Ver resultados</strong> para consultar o escore geral, as três dimensões, os itens e os comentários das respostas enviadas.</p>
               </div>
             </section>
 

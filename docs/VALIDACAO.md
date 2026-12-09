@@ -6,6 +6,12 @@ Mestrado · 2026/02
 
 **Equipe:** [integrantes e contatos institucionais](../README.md#equipe).
 
+## Relatório do pesquisador · 09/12/2026
+
+[verificável] A ficha de estudos abertos, encerrados e arquivados oferece **Ver resultados**. A tela usa o motor PSSUQ para calcular os quatro escores e apresenta cobertura, contagens por item e comentários das sessões enviadas. Em uma base sintética, duas pessoas com escores gerais de 2,125 e 7 produziram 4,563 tanto no relatório SQL quanto no arredondamento da média do painel. A consulta usando outro proprietário não retornou respostas.
+
+[verificável] A média geral dos itens 1–16 é o resultado final do instrumento. A tabela dos autores fornece referências históricas. O protocolo do projeto não adota corte de aprovação. A área administrativa e o painel identificam o piloto brasileiro e explicam a interpretação de uma única resposta. [Regras de cálculo e interpretação](PROTOCOLO_PSSUQ.md#interpretação)
+
 ## Auditoria da entrega · 08/12/2026
 
 [verificável] A home de produção respondeu HTTP 200 e exibiu “Gerar convites”, “Responder ao PSSUQ” e a indicação do piloto em português. Os ensaios locais documentados abaixo percorreram os dois idiomas até o recibo com dados sintéticos. A CI da versão `droplet-20261208.1` passou. [Home pública](https://pssuq.org/) · [Execução da CI](https://github.com/castrokelly/pssuq-lab-ihc/actions/runs/48174245845)

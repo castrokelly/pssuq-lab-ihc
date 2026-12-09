@@ -1,0 +1,7 @@
+.summary { background: #e5ece7; padding: 1.2rem 1.5rem; border-left: 4px solid var(--accent); }
+.summary h2 { margin-top: 0; }
+.score { font-size: 2rem; color: var(--accent); }
+.scroll { overflow-x: auto; margin-bottom: 2rem; }
+.scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.scroll td, .scroll th { padding: .5rem .6rem; border-bottom: 1px solid #ccd4ce; text-align: right; }
+.scroll th:first-child { text-align: left; }

@@ -37,6 +37,7 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
       <h1>{study.title}</h1>
       <p className="study-status">{studyStatus[study.status]}{isDraft && " · Coleta fechada"}</p>
       {isDraft && <Link className="study-button" href={`/estudos/${study.id}/editar`}>Editar rascunho</Link>}
+      {!isDraft && <Link className="study-button" href={`/estudos/${study.id}/resultados`}>Ver resultados</Link>}
       <dl className="study-details">
         <dt>Objetivo</dt>
         <dd>{study.objective}</dd>
