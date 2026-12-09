@@ -80,4 +80,4 @@ O instrumento usa 16 itens ordenados, escala original de 1 a 7, com **1 = concor
 
 Material autoral deste projeto sob **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**. O código autoral também está disponível, alternativamente, sob [MIT](LICENSE-CODE-MIT), para facilitar reutilização como software. Instrumento PSSUQ, artigos, marcas e dependências permanecem sob seus próprios direitos; não são relicenciados pelo grupo. Consulte [LICENSE.md](LICENSE.md) e [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Os avisos de licença e o campo `contributors` do pacote registram os créditos da base original. Para atribuir esse material, use “PSSUQ Lab — Andrey Nery Lima Bonat, Gotardo Campara e Kelly Christine Alvarenga de Castro, 2026. CC BY-SA 4.0. Informar alterações e preservar a atribuição.”
+Os avisos de licença e o campo `contributors` do pacote registram os créditos da base original. Para atribuir esse material, use “PSSUQ Lab — Gotardo Campara e Kelly Christine Alvarenga de Castro, 2026. CC BY-SA 4.0. Informar alterações e preservar a atribuição.”
