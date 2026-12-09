@@ -10,3 +10,11 @@
 .barRow { display: grid; grid-template-columns: 3rem 1fr; align-items: center; margin: .25rem 0; }
 .bar { display: flex; height: 1.4rem; background: #e7e8e5; }
 .bar > span { overflow: hidden; text-align: center; font-size: .8rem; color: white; text-shadow: 0 1px 2px #222; }
+@media print {
+  .report { max-width: none; padding: 0; color: black; font-size: 10pt; }
+  .report .controls, .distribution > [aria-hidden="true"] { display: none; }
+  .scroll { overflow: visible; }
+  .scroll td, .scroll th { padding: 2pt 4pt; }
+  .report tr, .summary { break-inside: avoid; }
+  .report h2, .report summary { break-after: avoid; }
+}

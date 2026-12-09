@@ -9,7 +9,8 @@ if (!name || name.length > 120) {
 const pool = getPool();
 try {
   const accessKey = newResearcherToken();
-  await pool.query("INSERT INTO researcher (auth_subject, display_name) VALUES ($1, $2)", [researcherSubject(accessKey), name]);
+  const { rows } = await pool.query("INSERT INTO researcher (auth_subject, display_name) VALUES ($1, $2) RETURNING id", [researcherSubject(accessKey), name]);
+  console.log(`UUID do pesquisador: ${rows[0].id}`);
   console.log(`Conta criada para ${name}. Guarde a chave individual para entrar em /entrar.\n${accessKey}`);
 } finally {
   await pool.end();

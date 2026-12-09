@@ -31,6 +31,8 @@ Acesse [Meus estudos](https://pssuq.org/estudos) com a chave de pesquisador. Cad
 
 ## Demonstração com dados sintéticos
 
+Para uma simulação em sala, use uma conta de pesquisador criada pelo administrador com `npm run pesquisador:criar -- "Nome do pesquisador"`. A saída mostra o UUID que identifica a conta no banco e a chave pessoal que permite entrar em `/entrar`. Guarde a chave em particular. Em **Meus estudos**, crie um estudo separado para a turma, descreva as tarefas, abra a coleta e gere um convite por participante. Cada aluno entra pelo seu próprio link. O pesquisador pode encerrar a coleta e arquivar o estudo pela ficha. Para salvar o resultado, abra **Resultados do estudo → Imprimir / salvar em PDF** e selecione **Salvar como PDF** no navegador.
+
 Após configurar o PostgreSQL e criar uma conta, execute `node --env-file-if-exists=.env scripts/preparar-demonstracao.mjs`. Escolha a conta responsável. O utilitário lista os estudos dessa conta e permite excluir os testes selecionados por UUID. Pressione Enter para preservar todos. A transação cria a **Área do Aluno da Universidade Fictícia X**, encerra a coleta e verifica 30 sessões distintas. Repetir o comando para a mesma conta preserva o estudo demonstrativo. Em **Meus estudos**, abra o relatório e compare as três dimensões com a média geral. Os dados são artificiais.
 
 ## Executar
