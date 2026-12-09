@@ -12,6 +12,52 @@ home_marker='Gerar convites'
 dest="$root/$release"
 vhost=/etc/nginx-sp/http.d/pssuq-lab.conf
 domain=pssuq.org
+
+if (( $# > 1 )) || [[ $# == 1 && $1 != --limpar-versoes-anteriores ]]; then
+  echo "Uso: bash publicar-droplet.sh [--limpar-versoes-anteriores]" >&2
+  exit 2
+fi
+exec 9>/run/pssuq-lab-publicacao.lock
+flock -n 9 || { echo "Outra publicação ou limpeza do PSSUQ Lab está em andamento." >&2; exit 1; }
+
+release_em_execucao() {
+  local pid
+  systemctl is-active --quiet pssuq-lab || return 1
+  pid=$(systemctl show --value -p MainPID pssuq-lab) || return 1
+  [[ $pid =~ ^[1-9][0-9]*$ && -f "$dest/.ready" && ! -L "$dest/.ready"
+     && $(realpath -e -- "$dest") == "$dest"
+     && $(systemctl show --value -p WorkingDirectory pssuq-lab) == "$dest"
+     && $(readlink -e "/proc/$pid/cwd") == "$dest" ]]
+}
+
+limpar_versoes_anteriores() {
+  local dir nome montagens
+  release_em_execucao || { echo "O serviço precisa estar executando $dest para iniciar a limpeza." >&2; return 1; }
+  curl --resolve "$domain:443:127.0.0.1" --retry 4 --retry-all-errors --max-time 15 -fsS "https://$domain/" |
+    grep -F "$home_marker" >/dev/null || { echo "Falha ao verificar o HTTPS da versão em execução." >&2; return 1; }
+  montagens=$(findmnt -rn -o TARGET)
+  for dir in "$root"/droplet-*; do
+    nome=${dir##*/}
+    [[ $nome =~ ^droplet-[0-9]{8}\.[1-9][0-9]*$ && $nome != "$release" ]] || continue
+    printf '%s\n' "$nome" "$release" | sort -V -C || continue
+    [[ -d $dir && ! -L $dir && -f "$dir/.ready" && ! -L "$dir/.ready" ]] || continue
+    [[ $(realpath -e -- "$dir") == "$dir" ]] || continue
+    if awk -v dir="$dir" '$0 == dir || index($0, dir "/") == 1 { found=1 } END { exit !found }' <<<"$montagens"; then
+      echo "Preservando versão com ponto de montagem: $dir"
+      continue
+    fi
+    release_em_execucao || { echo "A versão em execução mudou. Limpeza interrompida." >&2; return 1; }
+    rm -rf --one-file-system --preserve-root=all -- "$dir"
+    echo "Versão anterior removida: $nome"
+  done
+  echo "Versão ativa confirmada em HTTPS e preservada: $dest"
+}
+
+if [[ ${1:-} == --limpar-versoes-anteriores ]]; then
+  limpar_versoes_anteriores
+  exit 0
+fi
+
 nginx_bin=$(command -v nginx-sp || true)
 if [[ -z $nginx_bin ]]; then
   nginx_pid=$(systemctl show --value -p MainPID nginx-sp)
@@ -113,5 +159,4 @@ reload_vhost
 install -d /etc/letsencrypt/renewal-hooks/deploy
 printf '#!/bin/sh\n[ "$RENEWED_LINEAGE" != /etc/letsencrypt/live/pssuq.org ] || "%s" -s reload\n' "$nginx_bin" > /etc/letsencrypt/renewal-hooks/deploy/pssuq-lab
 chmod 0755 /etc/letsencrypt/renewal-hooks/deploy/pssuq-lab
-curl --resolve "$domain:443:127.0.0.1" --retry 4 --retry-all-errors -fsS "https://$domain/" | grep -F "$home_marker" >/dev/null
-echo "HTTPS da aplicação confirmado no Droplet."
+limpar_versoes_anteriores

@@ -6,6 +6,22 @@ Mestrado · 2026/02
 
 **Equipe:** [integrantes e contatos institucionais](../README.md#equipe).
 
+## Auditoria da entrega · 08/12/2026
+
+[verificável] A home de produção respondeu HTTP 200 e exibiu “Gerar convites”, “Responder ao PSSUQ” e a indicação do piloto em português. Os ensaios locais documentados abaixo percorreram os dois idiomas até o recibo com dados sintéticos. A CI da versão `droplet-20261208.1` passou. [Home pública](https://pssuq.org/) · [Execução da CI](https://github.com/castrokelly/pssuq-lab-ihc/actions/runs/48174245845)
+
+| Requisito | Situação verificada e critério que falta cumprir |
+|---|---|
+| D02 · Gestão | O pesquisador cria, edita e abre estudos. Faltam acompanhamento das submissões, encerramento e arquivamento pela ficha. |
+| D05 · Análise e visualização | O motor calcula os quatro escores. Falta mostrar na área do proprietário os resultados do estudo, com número de participantes por escala, dispersão, cobertura e distribuição por item. |
+| D06 · Exportação | Faltam os arquivos CSV e JSON da coleta e a conferência de que as respostas exportadas reproduzem os resultados apresentados. |
+
+[verificável] Enquanto o painel está pendente, a administração pode informar o UUID da ficha a uma consulta de leitura do PostgreSQL. O relatório conta convites e envios daquele estudo. Os escores e os comentários consideram apenas sessões enviadas (`SUBMITTED`), com NA e branco contabilizados separadamente. [Consulta administrativa](../scripts/resultados-estudo.sql) · [Requisitos da disciplina](PLANEJAMENTO.md#2-o-que-o-professor-efetivamente-exige)
+
+[verificável] Em PostgreSQL 17 e psql 15, o relatório foi conferido com duas submissões fictícias e duas sessões sem envio. Os escores gerais individuais de 2,125 e 7 resultaram em média de 4,563 na exibição, com 17 respostas numéricas, um NA e 14 brancos. O teste também cobriu estudo vazio, UUID inexistente e exclusão de dados de outro estudo.
+
+[verificável] Falta registrar um piloto de compreensão da pré-tradução com o público-alvo. Para a entrega de 11/12, o plano reserva 09/12 para análise e exportação e 10/12 para ensaiar a demonstração e conferir a navegação por teclado. A orientação do professor sobre a entrega em dupla também segue sem registro. [Pré-tradução do piloto](PRE_TRADUCAO_PSSUQ_V3_PT_BR.md) · [Cronograma da entrega](PLANEJAMENTO.md#retomada-em-0612)
+
 ## Convites, checklist e referência ao sistema · 08/12/2026
 
 [verificável] Kelly confirmou o teste da versão anterior de coleta e compartilhou uma captura da sessão em produção. A home pública também exibiu a orientação para abrir o estudo e convidar. [Versão validada em produção](https://github.com/castrokelly/pssuq-lab-ihc/releases/tag/droplet-20261207.2)

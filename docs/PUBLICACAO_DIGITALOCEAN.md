@@ -22,7 +22,7 @@ Kelly informou que publicará a plataforma web **PSSUQ Lab na DigitalOcean, util
 | Repositório de código | https://github.com/castrokelly/pssuq-lab-ihc |
 | Aplicação | Next.js e React |
 | Persistência obrigatória | PostgreSQL |
-| Estado da publicação | Em 07/12/2026, a versão `droplet-20261207.1` respondeu em HTTPS com o guia atualizado e a rota de edição de rascunho. A validação da área do pesquisador está no [registro de testes](VALIDACAO.md). |
+| Estado da publicação | Em 08/12/2026, a home em HTTPS exibiu os convites em lote, o checklist e o piloto em português da versão `droplet-20261208.1`. A validação da área do pesquisador está no [registro de testes](VALIDACAO.md). |
 | Verificação do domínio | Na consulta inicial de 06/12/2026, servidores de nomes da Cloudflare e nenhum registro A ou AAAA na raiz |
 | Registro do domínio | Cloudflare, Inc., em 12/11/2026, segundo o RDAP de .org |
 | Serviço e região na DigitalOcean | Droplet existente em NYC3, com Nginx do ServerPilot e PostgreSQL local |
@@ -37,6 +37,8 @@ A fonte pública confirma o registro do domínio. O acesso à zona DNS precisa s
 Em 06/12, Kelly definiu que a publicação deve reutilizar os recursos atuais. Qualquer gasto adicional com banco depende de autorização específica. O destino é o Droplet Ubuntu 24.04 em NYC3 com Nginx do ServerPilot. O pacote Linux com Node 24 e a aplicação compilada é produzido no GitHub para evitar consumo de memória de build no servidor.
 
 O [instalador do Droplet](../scripts/publicar-droplet.sh) verifica o pacote pelo SHA-256, usa um usuário de serviço e um banco PostgreSQL local exclusivos, aplica as migrações e configura o domínio no proxy. O backend escuta somente em loopback. O certificado é emitido quando a validação HTTP já alcança o Droplet. Reexecutar o mesmo instalador após a propagação conclui o HTTPS. O login de pesquisador usa as contas provisionadas pela equipe no banco de produção.
+
+A retenção definida em 08/12 é de uma versão instalada. Após verificar o serviço e o HTTPS da origem, o instalador remove as versões gerenciadas anteriores. Para limpar instalações já existentes, use o instalador da revisão correspondente à aplicação em execução com a opção `--limpar-versoes-anteriores`. Esse modo verifica a versão e executa somente a limpeza. A remoção se limita aos diretórios de versões da aplicação em `/opt/pssuq-lab`. O PostgreSQL mantém os estudos e as respostas em armazenamento próprio.
 
 ### Alternativa com App Platform
 
