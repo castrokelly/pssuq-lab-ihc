@@ -8,6 +8,8 @@ Ferramenta acadêmica para gerenciar estudos e coletar, analisar e exportar aval
 
 **Disciplina:** Fundamentos da Interação Humano-Computador · **Professor:** Dr. Leo Natan Paschoal · **Apresentação final:** 11/12/2026.
 
+[Apresentação do projeto (PowerPoint)](docs/apresentacao-pssuq-lab.pptx)
+
 ## Equipe
 
 | Integrante | E-mail institucional |

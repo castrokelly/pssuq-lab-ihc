@@ -6,7 +6,6 @@ Mestrado · 2026/02
 
 Copyright (c) 2026:
 
-- Andrey Nery Lima Bonat — [andrey.lima@pucpr.edu.br](mailto:andrey.lima@pucpr.edu.br)
 - Gotardo Campara — [gotardo.campara@pucpr.edu.br](mailto:gotardo.campara@pucpr.edu.br)
 - Kelly Christine Alvarenga de Castro — [christine.kelly@pucpr.edu.br](mailto:christine.kelly@pucpr.edu.br)
 
@@ -17,7 +16,7 @@ Resumo: https://creativecommons.org/licenses/by-sa/4.0/
 
 Para reutilizar, atribua o crédito, indique alterações e disponibilize adaptações sob a mesma licença, conforme seus termos. Não acrescente restrições incompatíveis. Uso comercial é permitido.
 
-Atribuição sugerida: “PSSUQ Lab — Andrey Nery Lima Bonat, Gotardo Campara e Kelly Christine Alvarenga de Castro (2026), CC BY-SA 4.0; alterações por [nome].”
+Atribuição sugerida: “PSSUQ Lab — Gotardo Campara e Kelly Christine Alvarenga de Castro (2026), CC BY-SA 4.0; alterações por [nome].”
 
 ## Opção adicional para código
 
